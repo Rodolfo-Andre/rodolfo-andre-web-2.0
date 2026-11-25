@@ -1,0 +1,189 @@
+---
+import {
+  alsoUsed,
+  techGroups,
+  type TechColor,
+  type TechLevel,
+} from '../data/site';
+
+const colorMap: Record<TechColor, string> = {
+  violeta: '--violeta',
+  turquesa: '--turquesa',
+  tinta: '--tinta',
+};
+
+const levelNames: Record<TechLevel, string> = {
+  1: 'Básico',
+  2: 'Intermedio',
+  3: 'Avanzado',
+  4: 'Experto',
+};
+---
+
+<section class="sec" id="tecnologias" aria-labelledby="titulo-tecnologias">
+  <div class="wrap">
+    <h2 id="titulo-tecnologias">Tecnologías</h2>
+
+    <div class="grupos">
+      {techGroups.map((group) => (
+        <section class="tech-group" style={`--k:var(${colorMap[group.color]})`}>
+          <h3>{group.name}</h3>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <span>{item.name}</span>
+                <span class="n" role="img" aria-label={`Nivel ${levelNames[item.level]}`}>
+                  {[1, 2, 3, 4].map((level) => (
+                    <i class:list={[level <= item.level && 'on']} aria-hidden="true"></i>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="tambien">
+      <h3>También he usado</h3>
+      <ul class="tags">
+        {alsoUsed.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <p class="ley">Nivel: 1 punto básico · 2 intermedio · 3 avanzado · 4 experto.</p>
+  </div>
+</section>
+
+<style>
+  .grupos {
+    display: grid;
+    gap: 2.5rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+
+  .tech-group h3 {
+    font-size: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid var(--k);
+  }
+
+  .tech-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tech-group li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .n {
+    display: flex;
+    gap: 0.3rem;
+    flex: none;
+  }
+
+  .n i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 2px solid var(--k);
+    transition:
+      background-color 0.4s,
+      transform 0.4s;
+  }
+
+  .n i.on {
+    background: var(--k);
+  }
+
+  .tambien {
+    margin-top: 3rem;
+  }
+
+  .tambien h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .tambien .tags li {
+    background: var(--papel);
+  }
+
+  .ley {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--suave);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .tech-group:not(.in) .n i.on {
+      background: transparent;
+      transform: scale(0.55);
+    }
+
+    :global(html.js) .tech-group.in .n i.on {
+      background: var(--k);
+      transform: none;
+    }
+
+    :global(html.js) .tech-group li:nth-child(2) i {
+      transition-delay: 0.12s;
+    }
+
+    :global(html.js) .tech-group li:nth-child(3) i {
+      transition-delay: 0.24s;
+    }
+
+    :global(html.js) .tech-group li:nth-child(4) i {
+      transition-delay: 0.36s;
+    }
+
+    /* Con scroll-driven, cada punto se rellena al cruzar la parte baja de la
+       pantalla y en cascada (--d). Sustituye al encendido por observador. */
+    @supports (animation-timeline: view()) {
+      .n i.on {
+        --d: 0;
+        animation-name: nivel;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range:
+          cover calc(10% + var(--d) * 3%)
+          cover calc(24% + var(--d) * 3%);
+        transition: none;
+      }
+
+      .n i:nth-child(2) {
+        --d: 1;
+      }
+
+      .n i:nth-child(3) {
+        --d: 2;
+      }
+
+      .n i:nth-child(4) {
+        --d: 3;
+      }
+
+      @keyframes nivel {
+        from {
+          background-color: transparent;
+          transform: scale(0.55);
+        }
+
+        to {
+          background-color: var(--k);
+          transform: none;
+        }
+      }
+    }
+  }
+</style>

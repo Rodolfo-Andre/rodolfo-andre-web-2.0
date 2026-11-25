@@ -1,0 +1,135 @@
+---
+import { profile } from '../data/site';
+
+interface Props {
+  showProgress?: boolean;
+}
+
+const { showProgress = true } = Astro.props;
+
+const links = [
+  { href: '/#experiencia', label: 'Perfil' },
+  { href: '/#proyectos', label: 'Proyectos' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">{profile.shortName}</a>
+    <nav aria-label="Principal">
+      <ul>
+        {links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  {showProgress && <div class="prog" id="prog" aria-hidden="true"></div>}
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--mesa) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+  }
+
+  .brand {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    font-size: 1.0625rem;
+    white-space: nowrap;
+  }
+
+  nav ul {
+    display: flex;
+    gap: clamp(0.75rem, 3vw, 2rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.5rem 0.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(var(--violeta), var(--violeta)) 50% 100% / 0 3px no-repeat;
+    transition: background-size 0.25s;
+  }
+
+  nav a:hover {
+    background-size: 100% 3px;
+  }
+
+  .prog {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 3px;
+    width: 100%;
+    background: var(--violeta);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @media (max-width: 420px) {
+    .bar {
+      gap: 0.5rem;
+    }
+
+    .brand {
+      font-size: 0.875rem;
+    }
+
+    nav ul {
+      gap: 0.45rem;
+    }
+
+    nav a {
+      padding-inline: 0;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Las animaciones con animation-timeline se escriben con propiedades
+       sueltas (no con `animation:`): el minificador las fusiona en la forma
+       abreviada `animation: … scroll()`, que varios Chromium no aceptan y
+       descartan la declaración completa. */
+    @supports (animation-timeline: scroll()) {
+      .prog {
+        animation-name: prog;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+      }
+
+      @keyframes prog {
+        to {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prog {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import { profile } from '../data/site';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="mancha" aria-hidden="true"></div>
+    <p class="rol">{profile.role}</p>
+    <h1 id="hero-title">
+      {profile.nameLines.map((line, index) => (
+        <span class="l"><span style={`--i:${index}`}>{line}</span></span>
+      ))}
+    </h1>
+    <div class="acc">
+      <a class="btn" href="#experiencia">Ver experiencia</a>
+      <a class="btn o" href={profile.cv} download>Descargar CV</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100svh - 3.5rem);
+    display: grid;
+    align-items: center;
+    overflow: clip;
+  }
+
+  .hero .wrap {
+    position: relative;
+  }
+
+  .rol {
+    font: 500 1rem var(--m);
+    color: var(--violeta);
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 10.5vw, 8.5rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  h1 .l {
+    display: block;
+    overflow-x: visible;
+    overflow-y: clip;
+    padding-bottom: 0.08em;
+  }
+
+  h1 .l + .l {
+    padding-left: clamp(1rem, 8vw, 6rem);
+  }
+
+  h1 .l span {
+    display: inline-block;
+  }
+
+  .acc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .mancha {
+    position: absolute;
+    right: calc(var(--pad) * -1);
+    top: 12%;
+    width: min(34vw, 26rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--aji);
+    opacity: 0.9;
+    z-index: -1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1 .l span {
+      transform: translateY(105%);
+      animation: sube 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      animation-delay: calc(0.1s + var(--i) * 0.14s);
+    }
+
+    @keyframes sube {
+      to {
+        transform: none;
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .hero .wrap > *:not(.mancha) {
+        animation-name: sale;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit 10% exit 90%;
+      }
+
+      @keyframes sale {
+        to {
+          transform: translateY(-3.5rem);
+          opacity: 0;
+        }
+      }
+
+      /* Las líneas del nombre se separan en sentidos opuestos (--i = 0, 1). Usa
+         la propiedad `translate`, que no choca con el `transform` de la
+         entrada. */
+      h1 .l span {
+        animation-name: sube, deriva;
+        animation-duration: 0.9s, 1ms;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1), linear;
+        animation-fill-mode: forwards, both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 90vh;
+        animation-delay: calc(0.1s + var(--i) * 0.14s), 0s;
+      }
+
+      @keyframes deriva {
+        to {
+          translate: calc((var(--i) * 2 - 1) * 9vw) 0;
+        }
+      }
+
+      .mancha {
+        animation-name: gira;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+
+      @keyframes gira {
+        to {
+          transform: translate(-6vw, 22vh) scale(0.5);
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Página no encontrada — Rodolfo Caballero"
+  description="La página que buscas no existe o cambió de lugar."
+  noindex
+>
+  <Header showProgress={false} />
+  <main id="contenido" class="notfound">
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1>Página no encontrada</h1>
+      <p>La página que buscas no existe o cambió de lugar.</p>
+      <a class="btn" href="/">Volver al inicio</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .notfound {
+    min-height: calc(100svh - 3.5rem);
+    display: grid;
+    align-items: center;
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .code {
+    font: 500 1rem var(--m);
+    color: var(--violeta);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  p {
+    margin-top: 1.25rem;
+    color: var(--suave);
+  }
+
+  .btn {
+    margin-top: 2rem;
+  }
+</style>

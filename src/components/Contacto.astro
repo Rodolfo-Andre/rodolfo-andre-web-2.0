@@ -1,0 +1,84 @@
+---
+import { profile } from '../data/site';
+---
+
+<section class="sec" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="wrap">
+    <h2 id="titulo-contacto">Contacto</h2>
+    <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <ul class="ct">
+      <li><a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a></li>
+      <li>{profile.location}</li>
+      <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .mail {
+    display: inline;
+    font-size: clamp(1.4rem, 5.4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    background: linear-gradient(var(--aji), var(--aji)) 0 100% / 100% 0.14em no-repeat;
+    transition: color 0.2s;
+  }
+
+  .mail:hover {
+    color: var(--violeta);
+  }
+
+  .ct {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    color: var(--suave);
+  }
+
+  .ct a {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .mail {
+      background-size: 0 0.14em;
+      transition:
+        background-size 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+        color 0.2s;
+    }
+
+    :global(html.js) .mail.in {
+      background-size: 100% 0.14em;
+    }
+
+    /* Con scroll-driven el subrayado se dibuja al llegar al final de la página. */
+    @supports (animation-timeline: view()) {
+      .mail {
+        animation-name: subraya;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 6% cover 26%;
+        transition: color 0.2s;
+      }
+
+      @keyframes subraya {
+        from {
+          background-size: 0 0.14em;
+        }
+
+        to {
+          background-size: 100% 0.14em;
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.output/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.agents/
+.opencode/
+.docs/
+.prototype/
+AGENTS.md
+package-lock.json
+docs/
+prototype/

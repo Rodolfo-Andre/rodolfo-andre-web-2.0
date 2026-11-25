@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import { projects, type ProjectType } from '../data/site';
+
+const typeColor: Record<ProjectType, string> = {
+  'Full-stack': '--aji',
+  Frontend: '--turquesa',
+  Backend: '--violeta',
+  'Móvil': '--coral',
+};
+---
+
+<section class="sec" id="proyectos" aria-labelledby="titulo-proyectos">
+  <div class="wrap">
+    <h2 id="titulo-proyectos">Proyectos</h2>
+
+    <ul class="grid">
+      {projects.map((project, index) => (
+        <li class="project-item" style={`--c:${index % 3}`}>
+          <article class="card" style={`--k:var(${typeColor[project.type]})`}>
+            <figure>
+              <Image
+                src={project.image}
+                alt={`Captura de ${project.name}`}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1100px) 30vw, (min-width: 768px) 45vw, 100vw"
+                loading="lazy"
+                decoding="async"
+                class={project.contain ? 'c' : undefined}
+              />
+            </figure>
+            <div class="cb">
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <ul class="tags">
+                <li class="tipo"><i aria-hidden="true"></i>{project.type}</li>
+                {project.stack.map((tech) => <li>{tech}</li>)}
+              </ul>
+              <p class="enl">
+                <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                  Código<span class="sr"> de {project.name}</span>
+                </a>
+              </p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Proporción del marco de las capturas: la mayoría son 2:1. Súbela (p. ej.
+     16 / 10) para imágenes más altas o bájala (p. ej. 5 / 2) para más bajas. */
+  .grid {
+    --proj-ratio: 2 / 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .card {
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-top: 6px solid var(--k, var(--violeta));
+    border-radius: 0.5rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card figure {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: var(--proj-ratio);
+    background: var(--linea);
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.5s;
+  }
+
+  .card img.c {
+    object-fit: contain;
+    padding: 0.5rem;
+  }
+
+  .card:hover img {
+    transform: scale(1.03);
+  }
+
+  .cb {
+    padding: 1.2rem 1.3rem 1.4rem;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    flex: 1;
+  }
+
+  .cb h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .cb > p {
+    font-size: 0.9375rem;
+    color: var(--suave);
+  }
+
+  .enl {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-weight: 600;
+  }
+
+  .enl a {
+    text-decoration-color: var(--violeta);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .card {
+      transition: clip-path 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: calc(var(--c, 0) * 90ms);
+    }
+
+    :global(html.js) .project-item:not(.in) .card {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    :global(html.js) .project-item.in .card {
+      clip-path: inset(0);
+    }
+
+    @supports (animation-timeline: view()) {
+      /* Paralaje mínimo: el zoom de 1.05 deja justo el margen que se desplaza,
+         así la captura casi no se recorta. Las capturas con `contain` no lo usan. */
+      .card img {
+        animation-name: tinte;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 4% cover 30%;
+      }
+
+      .card img:not(.c) {
+        animation-name: parallax, tinte;
+        animation-duration: 1ms, 1ms;
+        animation-timing-function: linear, linear;
+        animation-fill-mode: both, both;
+        animation-timeline: view(), view();
+        animation-range: cover, cover 4% cover 30%;
+        scale: 1.05;
+      }
+
+      /* Cada captura gana color al subir desde el borde inferior. */
+      @keyframes tinte {
+        from {
+          filter: grayscale(0.85) contrast(0.92);
+        }
+
+        to {
+          filter: none;
+        }
+      }
+
+      @keyframes parallax {
+        from {
+          translate: 0 -2.4%;
+        }
+
+        to {
+          translate: 0 2.4%;
+        }
+      }
+    }
+  }
+</style>

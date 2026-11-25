@@ -1,0 +1,301 @@
+---
+import { education, experience, profile } from '../data/site';
+
+// Los asteriscos de `profile.phrase` marcan las palabras clave. split() con un
+// grupo de captura deja los textos en posiciones pares y las claves en impares.
+let order = 0;
+const leadParts = profile.phrase.split(/\*(.+?)\*/).map((text, index) =>
+  index % 2 === 1 ? { text, order: order++ } : { text, order: -1 },
+);
+---
+
+<section class="sec" id="experiencia" aria-labelledby="titulo-experiencia">
+  <div class="wrap">
+    <h2 id="titulo-experiencia">Experiencia</h2>
+
+    <p class="lead">
+      {leadParts.map((part) =>
+        part.order < 0 ? (
+          part.text
+        ) : (
+          <strong class={`k${(part.order % 3) + 1}`} style={`--n:${part.order}`}>
+            {part.text}
+          </strong>
+        ),
+      )}
+    </p>
+
+    <div class="exp-grid">
+      <ol class="timeline" aria-label="Trayectoria profesional">
+        {experience.map((job, index) => (
+          <li class="timeline-item" style={`--i:${index}`}>
+            <p class="period">{job.period}</p>
+            <h3>{job.company}</h3>
+            <p class="role">{job.role}</p>
+            <ul class="highlights">
+              {job.highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
+            <ul class="tags">
+              {job.stack.map((tech) => <li>{tech}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+
+      <aside class="formacion" aria-labelledby="titulo-formacion">
+        <h3 id="titulo-formacion">Formación</h3>
+        <ul>
+          {education.map((item) => (
+            <li>
+              <p class="period">{item.period}</p>
+              <h4>{item.program}</h4>
+              <p class="institution">{item.institution}</p>
+              {item.note && <p class="note">{item.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lead {
+    max-width: 34ch;
+    margin-bottom: clamp(3rem, 7vw, 5rem);
+    font-size: clamp(1.5rem, 3.4vw, 2.375rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+  }
+
+  /* Estado final (sin movimiento o sin soporte): clave coloreada y marcada. */
+  .lead strong {
+    --mark: color-mix(in srgb, var(--k) 22%, transparent);
+    font-weight: inherit;
+    color: var(--k);
+    background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% 0.34em no-repeat;
+  }
+
+  .k1 {
+    --k: var(--violeta);
+  }
+
+  .k2 {
+    --k: var(--turquesa);
+  }
+
+  .k3 {
+    --k: var(--coral);
+  }
+
+  .exp-grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  @media (min-width: 980px) {
+    .exp-grid {
+      grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.85fr);
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 2px;
+    background: var(--linea);
+    transform-origin: top;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2.2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: var(--papel);
+    border: 3px solid var(--violeta);
+  }
+
+  .period {
+    font: 500 0.8125rem/1.4 var(--m);
+    color: var(--suave);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline h3 {
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    margin-top: 0.35rem;
+  }
+
+  .role {
+    font-weight: 600;
+    color: var(--suave);
+    margin-top: 0.15rem;
+  }
+
+  .highlights {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    max-width: 65ch;
+    color: var(--suave);
+  }
+
+  .highlights li {
+    margin-top: 0.35rem;
+  }
+
+  .timeline .tags {
+    margin-top: 1rem;
+  }
+
+  .timeline .tags li {
+    background: var(--papel);
+  }
+
+  .formacion {
+    border-top: 3px solid var(--linea);
+    padding-top: 1.5rem;
+  }
+
+  .formacion h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .formacion ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .formacion h4 {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin-top: 0.25rem;
+  }
+
+  .institution {
+    font-size: 0.9375rem;
+    color: var(--suave);
+    margin-top: 0.15rem;
+  }
+
+  .formacion .note {
+    font-size: 0.875rem;
+    color: var(--suave);
+    margin-top: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .timeline-item {
+      opacity: 0;
+      transform: translateY(0.75rem);
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+      transition-delay: calc(var(--i) * 80ms);
+    }
+
+    :global(html.js) .timeline-item.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @supports (animation-timeline: view()) {
+      /* Cada clave se resalta al cruzar el tercio medio de la pantalla. Cada
+         elemento usa su propia view(); no hay sección fija ni JavaScript. */
+      .lead strong {
+        animation-name: resalta;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range:
+          cover calc(18% + var(--n) * 2%)
+          cover calc(38% + var(--n) * 2%);
+      }
+
+      @keyframes resalta {
+        from {
+          color: var(--tinta);
+          background-size: 0 0.34em;
+        }
+
+        to {
+          color: var(--k);
+          background-size: 100% 0.34em;
+        }
+      }
+
+      /* La línea avanza con la lectura: el frente de la línea sigue al 60% de
+         la altura de la pantalla (40vh desde el inicio del rango `entry`, que
+         mide justo la altura de la lista) y cada punto se rellena al llegar. */
+      .timeline::before {
+        animation-name: dibuja;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 40vh entry calc(100% + 40vh);
+      }
+
+      .timeline-item::before {
+        animation-name: punto;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 38vh entry calc(100% + 46vh);
+      }
+
+      @keyframes dibuja {
+        from {
+          transform: scaleY(0);
+        }
+
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      @keyframes punto {
+        from {
+          background: var(--papel);
+          border-color: var(--linea);
+        }
+
+        to {
+          background: var(--violeta);
+          border-color: var(--violeta);
+        }
+      }
+    }
+  }
+</style>
