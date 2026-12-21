@@ -11,6 +11,13 @@
   --f: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --m: 'IBM Plex Mono', ui-monospace, monospace;
   --pad: clamp(1.25rem, 5vw, 3rem);
+  --header-h: 3.5rem;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --header-h: 5.5rem;
+  }
 }
 
 *,
@@ -21,7 +28,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
   -webkit-text-size-adjust: 100%;
 }
 

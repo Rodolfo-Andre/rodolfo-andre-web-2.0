@@ -1,10 +1,17 @@
 ---
-import { profile } from '../data/site';
+import { getSite, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { profile, copy } = getSite(locale);
 ---
 
 <section class="sec" id="contacto" aria-labelledby="titulo-contacto">
   <div class="wrap">
-    <h2 id="titulo-contacto">Contacto</h2>
+    <h2 id="titulo-contacto">{copy.ui.contact.heading}</h2>
     <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
     <ul class="ct">
       <li><a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a></li>

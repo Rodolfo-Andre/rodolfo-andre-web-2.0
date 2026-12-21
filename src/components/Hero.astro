@@ -1,5 +1,13 @@
 ---
-import { profile } from '../data/site';
+import { getSite, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { profile, copy } = getSite(locale);
+const ui = copy.ui;
 ---
 
 <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -12,15 +20,15 @@ import { profile } from '../data/site';
       ))}
     </h1>
     <div class="acc">
-      <a class="btn" href="#experiencia">Ver experiencia</a>
-      <a class="btn o" href={profile.cv} download>Descargar CV</a>
+      <a class="btn" href="#experiencia">{ui.hero.viewExperience}</a>
+      <a class="btn o" href={profile.cv} download>{ui.hero.downloadCv}</a>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    min-height: calc(100svh - 3.5rem);
+    min-height: calc(100svh - var(--header-h));
     display: grid;
     align-items: center;
     overflow: clip;

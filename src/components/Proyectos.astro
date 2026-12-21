@@ -1,18 +1,26 @@
 ---
 import { Image } from 'astro:assets';
-import { projects, type ProjectType } from '../data/site';
+import { getSite, type Locale, type ProjectType } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { projects, copy } = getSite(locale);
+const ui = copy.ui.projects;
 
 const typeColor: Record<ProjectType, string> = {
-  'Full-stack': '--aji',
-  Frontend: '--turquesa',
-  Backend: '--violeta',
-  'Móvil': '--coral',
+  fullstack: '--aji',
+  frontend: '--turquesa',
+  backend: '--violeta',
+  mobile: '--coral',
 };
 ---
 
 <section class="sec" id="proyectos" aria-labelledby="titulo-proyectos">
   <div class="wrap">
-    <h2 id="titulo-proyectos">Proyectos</h2>
+    <h2 id="titulo-proyectos">{ui.heading}</h2>
 
     <ul class="grid">
       {projects.map((project, index) => (
@@ -21,7 +29,7 @@ const typeColor: Record<ProjectType, string> = {
             <figure>
               <Image
                 src={project.image}
-                alt={`Captura de ${project.name}`}
+                alt={`${ui.imageAltPrefix} ${project.name}`}
                 widths={[320, 480, 640]}
                 sizes="(min-width: 1100px) 30vw, (min-width: 768px) 45vw, 100vw"
                 loading="lazy"
@@ -33,12 +41,12 @@ const typeColor: Record<ProjectType, string> = {
               <h3>{project.name}</h3>
               <p>{project.summary}</p>
               <ul class="tags">
-                <li class="tipo"><i aria-hidden="true"></i>{project.type}</li>
+                <li class="tipo"><i aria-hidden="true"></i>{project.typeLabel}</li>
                 {project.stack.map((tech) => <li>{tech}</li>)}
               </ul>
               <p class="enl">
                 <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                  Código<span class="sr"> de {project.name}</span>
+                  {ui.code}<span class="sr"> {ui.codeContext} {project.name}</span>
                 </a>
               </p>
             </div>

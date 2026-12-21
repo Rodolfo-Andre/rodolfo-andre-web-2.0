@@ -1,5 +1,13 @@
 ---
-import { education, experience, profile } from '../data/site';
+import { getSite, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { profile, experience, education, copy } = getSite(locale);
+const ui = copy.ui;
 
 // Los asteriscos de `profile.phrase` marcan las palabras clave. split() con un
 // grupo de captura deja los textos en posiciones pares y las claves en impares.
@@ -11,7 +19,7 @@ const leadParts = profile.phrase.split(/\*(.+?)\*/).map((text, index) =>
 
 <section class="sec" id="experiencia" aria-labelledby="titulo-experiencia">
   <div class="wrap">
-    <h2 id="titulo-experiencia">Experiencia</h2>
+    <h2 id="titulo-experiencia">{ui.experience.heading}</h2>
 
     <p class="lead">
       {leadParts.map((part) =>
@@ -26,7 +34,7 @@ const leadParts = profile.phrase.split(/\*(.+?)\*/).map((text, index) =>
     </p>
 
     <div class="exp-grid">
-      <ol class="timeline" aria-label="Trayectoria profesional">
+      <ol class="timeline" aria-label={ui.experience.timelineLabel}>
         {experience.map((job, index) => (
           <li class="timeline-item" style={`--i:${index}`}>
             <p class="period">{job.period}</p>
@@ -43,7 +51,7 @@ const leadParts = profile.phrase.split(/\*(.+?)\*/).map((text, index) =>
       </ol>
 
       <aside class="formacion" aria-labelledby="titulo-formacion">
-        <h3 id="titulo-formacion">Formación</h3>
+        <h3 id="titulo-formacion">{ui.experience.educationHeading}</h3>
         <ul>
           {education.map((item) => (
             <li>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  locale: 'es' | 'en';
+}
+
+const { locale } = Astro.props;
+---
+
+{
+  locale === 'es' ? (
+    <svg class="flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+      <rect width="24" height="16" fill="#aa151b" />
+      <rect y="4" width="24" height="8" fill="#f1bf00" />
+    </svg>
+  ) : (
+    <svg class="flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4" />
+      <path d="M0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.6" />
+      <path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6" />
+      <path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3.2" />
+    </svg>
+  )
+}
+
+<style>
+  /* Colores de las banderas: no son tokens del tema. */
+  .flag {
+    display: block;
+    flex: none;
+    width: 1.5rem;
+    height: 1rem;
+    border: 1px solid color-mix(in srgb, var(--tinta) 18%, transparent);
+    border-radius: 0.12rem;
+  }
+</style>

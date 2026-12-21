@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import Experiencia from '../../components/Experiencia.astro';
+import Proyectos from '../../components/Proyectos.astro';
+import Tecnologias from '../../components/Tecnologias.astro';
+import Contacto from '../../components/Contacto.astro';
+import Footer from '../../components/Footer.astro';
+import { localeInfo, locales, type Locale } from '../../data/site';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: localeInfo[locale].slug },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Layout locale={locale}>
+  <Header locale={locale} />
+  <main id="contenido">
+    <Hero locale={locale} />
+    <Experiencia locale={locale} />
+    <Proyectos locale={locale} />
+    <Tecnologias locale={locale} />
+    <Contacto locale={locale} />
+  </main>
+  <Footer locale={locale} />
+
+  <script>
+    import '../../scripts/reveal';
+  </script>
+</Layout>

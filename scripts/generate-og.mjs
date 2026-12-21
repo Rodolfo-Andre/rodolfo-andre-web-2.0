@@ -51,7 +51,7 @@ try {
     reducedMotion: 'reduce',
   });
 
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
+  await page.goto(`http://127.0.0.1:${port}/esp/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: output });
   console.log(`Imagen Open Graph guardada en ${output}`);

@@ -27,5 +27,17 @@ const site =
 
 export default defineConfig({
   site,
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  redirects: {
+    '/': { status: 301, destination: '/esp/' },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      // Claves = segmento de la URL (/esp/, /eng/); valores = código de idioma.
+      i18n: {
+        defaultLocale: 'esp',
+        locales: { esp: 'es', eng: 'en' },
+      },
+    }),
+  ],
 });

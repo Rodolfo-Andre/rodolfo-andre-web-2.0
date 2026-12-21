@@ -1,28 +1,24 @@
 ---
-import {
-  alsoUsed,
-  techGroups,
-  type TechColor,
-  type TechLevel,
-} from '../data/site';
+import { getSite, type Locale, type TechColor } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { techGroups, alsoUsed, copy } = getSite(locale);
+const ui = copy.ui.technologies;
 
 const colorMap: Record<TechColor, string> = {
   violeta: '--violeta',
   turquesa: '--turquesa',
   tinta: '--tinta',
 };
-
-const levelNames: Record<TechLevel, string> = {
-  1: 'Básico',
-  2: 'Intermedio',
-  3: 'Avanzado',
-  4: 'Experto',
-};
 ---
 
 <section class="sec" id="tecnologias" aria-labelledby="titulo-tecnologias">
   <div class="wrap">
-    <h2 id="titulo-tecnologias">Tecnologías</h2>
+    <h2 id="titulo-tecnologias">{ui.heading}</h2>
 
     <div class="grupos">
       {techGroups.map((group) => (
@@ -32,7 +28,7 @@ const levelNames: Record<TechLevel, string> = {
             {group.items.map((item) => (
               <li>
                 <span>{item.name}</span>
-                <span class="n" role="img" aria-label={`Nivel ${levelNames[item.level]}`}>
+                <span class="n" role="img" aria-label={ui.levelNames[item.level]}>
                   {[1, 2, 3, 4].map((level) => (
                     <i class:list={[level <= item.level && 'on']} aria-hidden="true"></i>
                   ))}
@@ -45,13 +41,13 @@ const levelNames: Record<TechLevel, string> = {
     </div>
 
     <div class="tambien">
-      <h3>También he usado</h3>
+      <h3>{ui.alsoUsedHeading}</h3>
       <ul class="tags">
         {alsoUsed.map((item) => <li>{item}</li>)}
       </ul>
     </div>
 
-    <p class="ley">Nivel: 1 punto básico · 2 intermedio · 3 avanzado · 4 experto.</p>
+    <p class="ley">{ui.legend}</p>
   </div>
 </section>
 

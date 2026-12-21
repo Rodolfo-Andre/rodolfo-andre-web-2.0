@@ -1,10 +1,68 @@
 import type { ImageMetadata } from 'astro';
+import { en } from './locales/en';
+import { es } from './locales/es';
 
-export type ProjectType = 'Full-stack' | 'Frontend' | 'Backend' | 'Móvil';
+export type Locale = 'es' | 'en';
+
+export type ProjectType = 'fullstack' | 'frontend' | 'backend' | 'mobile';
 
 export type TechColor = 'violeta' | 'turquesa' | 'tinta';
 
 export type TechLevel = 1 | 2 | 3 | 4;
+
+export interface LocaleInfo {
+  path: string;
+  slug: string;
+  htmlLang: string;
+  hreflang: string;
+  ogLocale: string;
+  code: string;
+}
+
+export const locales: readonly Locale[] = ['es', 'en'];
+
+export const defaultLocale: Locale = 'es';
+
+export const localeInfo: Record<Locale, LocaleInfo> = {
+  es: {
+    path: '/esp/',
+    slug: 'esp',
+    htmlLang: 'es',
+    hreflang: 'es',
+    ogLocale: 'es_PE',
+    code: 'ESP',
+  },
+  en: {
+    path: '/eng/',
+    slug: 'eng',
+    htmlLang: 'en',
+    hreflang: 'en',
+    ogLocale: 'en_US',
+    code: 'ENG',
+  },
+};
+
+export const experienceIds = ['tivit-fullstack', 'tivit-intern', 'grupo-lucky'] as const;
+export type ExperienceId = (typeof experienceIds)[number];
+
+export const educationIds = ['upn', 'cibertec', 'silabuz'] as const;
+export type EducationId = (typeof educationIds)[number];
+
+export const projectIds = [
+  'comandas-mvc',
+  'comandas-cliente',
+  'comandas-servidor',
+  'comandas-movil',
+  'crud-mascotas',
+  'makako-burger',
+  'empleados-frontend',
+  'empleados-backend',
+  'supabase-auth',
+] as const;
+export type ProjectId = (typeof projectIds)[number];
+
+export const techGroupIds = ['backend', 'frontend', 'data'] as const;
+export type TechGroupId = (typeof techGroupIds)[number];
 
 export interface Profile {
   name: string;
@@ -24,6 +82,7 @@ export interface Profile {
 }
 
 export interface Experience {
+  id: ExperienceId;
   company: string;
   role: string;
   period: string;
@@ -32,6 +91,7 @@ export interface Experience {
 }
 
 export interface Education {
+  id: EducationId;
   institution: string;
   program: string;
   period: string;
@@ -39,9 +99,11 @@ export interface Education {
 }
 
 export interface Project {
+  id: ProjectId;
   name: string;
   summary: string;
   type: ProjectType;
+  typeLabel: string;
   stack: string[];
   repo: string;
   image: ImageMetadata;
@@ -54,16 +116,112 @@ export interface TechItem {
 }
 
 export interface TechGroup {
+  id: TechGroupId;
   name: string;
   color: TechColor;
   items: TechItem[];
 }
 
-export const profile: Profile = {
+export interface SiteCopy {
+  profile: {
+    role: string;
+    phrase: string;
+    title: string;
+    description: string;
+  };
+  ui: {
+    skipLink: string;
+    navLabel: string;
+    nav: {
+      profile: string;
+      projects: string;
+      contact: string;
+    };
+    language: {
+      label: string;
+      switchAction: string;
+      names: Record<Locale, string>;
+    };
+    hero: {
+      viewExperience: string;
+      downloadCv: string;
+    };
+    experience: {
+      heading: string;
+      timelineLabel: string;
+      educationHeading: string;
+    };
+    projects: {
+      heading: string;
+      imageAltPrefix: string;
+      code: string;
+      codeContext: string;
+      types: Record<ProjectType, string>;
+    };
+    technologies: {
+      heading: string;
+      alsoUsedHeading: string;
+      legend: string;
+      levelNames: Record<TechLevel, string>;
+    };
+    contact: {
+      heading: string;
+    };
+    notFound: {
+      metaTitle: string;
+      description: string;
+      heading: string;
+      message: string;
+      backHome: string;
+    };
+  };
+  experience: Record<
+    ExperienceId,
+    {
+      role: string;
+      period: string;
+      highlights: string[];
+      stack: string[];
+    }
+  >;
+  education: Record<
+    EducationId,
+    {
+      program: string;
+      period: string;
+      note?: string;
+    }
+  >;
+  projects: Record<
+    ProjectId,
+    {
+      name: string;
+      summary: string;
+    }
+  >;
+  techGroups: Record<TechGroupId, string>;
+  alsoUsed: string[];
+}
+
+export interface Site {
+  locale: Locale;
+  info: LocaleInfo;
+  path: string;
+  copy: SiteCopy;
+  profile: Profile;
+  experience: Experience[];
+  education: Education[];
+  projects: Project[];
+  techGroups: TechGroup[];
+  alsoUsed: string[];
+}
+
+const copies: Record<Locale, SiteCopy> = { es, en };
+
+const baseProfile = {
   name: 'Rodolfo Andre Caballero Vilela',
   shortName: 'Rodolfo Caballero',
-  nameLines: ['Rodolfo Andre', 'Caballero Vilela'],
-  role: 'Desarrollador de software',
+  nameLines: ['Rodolfo Andre', 'Caballero Vilela'] as [string, string],
   location: 'San Martín de Porres, Lima',
   email: 'racaballerov@outlook.com',
   phone: '+51924022741',
@@ -71,71 +229,18 @@ export const profile: Profile = {
   github: 'https://github.com/Rodolfo-Andre',
   linkedin: 'https://www.linkedin.com/in/rodolfo-andre-caballero-vilela-82780a238/',
   cv: '/CV.pdf',
-  // Los asteriscos marcan las palabras que se encienden con el scroll.
-  phrase:
-    '3 años creando aplicaciones web con *Angular*, *.NET* y *SQL\u00A0Server*. Me motiva aprender, cuidar la *calidad* del código y trabajar en *equipo*.',
-  title: 'Rodolfo Caballero — Desarrollador de software',
-  description:
-    'Portafolio de Rodolfo Andre Caballero Vilela, desarrollador de software en Lima. 3 años de experiencia con Angular, .NET y SQL Server.',
 };
 
-export const experience: Experience[] = [
-  {
-    company: 'Tivit Latam',
-    role: 'Desarrollador Full Stack',
-    period: 'Ene 2025 — Nov 2026',
-    highlights: [
-      'Desarrollo y soporte de aplicaciones web con Angular (microfrontends), .NET (microservicios) y SQL Server.',
-      'Desarrollo de interfaces responsivas y optimización de consultas SQL.',
-      'Análisis y resolución de observaciones de SonarQube para mejorar la calidad y mantenibilidad del código.',
-      'Automatización de procesos con scripts en Python y desarrollo de una aplicación React con apoyo de herramientas de IA.',
-    ],
-    stack: ['Angular', '.NET', 'SQL Server', 'SonarQube', 'Python', 'React', 'Microservicios'],
-  },
-  {
-    company: 'Tivit Latam',
-    role: 'Practicante Full Stack',
-    period: 'Jun 2024 — Ene 2025',
-    highlights: [
-      'Desarrollo y mantenimiento de aplicaciones web con Angular, .NET, SQL Server y MongoDB.',
-      'Implementación de funcionalidades con buenas prácticas de desarrollo y seguridad.',
-      'Desarrollo de interfaces responsivas y mejoras en la experiencia de usuario.',
-      'Despliegues a servidor IIS en entornos de desarrollo, pruebas y producción.',
-    ],
-    stack: ['Angular', '.NET', 'SQL Server', 'MongoDB', 'IIS'],
-  },
-  {
-    company: 'Grupo Lucky',
-    role: 'Practicante de Desarrollo Web',
-    period: 'Nov 2023 — Abr 2024',
-    highlights: [
-      'Implementación de funcionalidades y actualizaciones en una aplicación .NET Framework (C#) con jQuery, Bootstrap y SQL Server.',
-      'Creación y modificación de procedimientos almacenados, tablas y triggers en SQL Server.',
-      'Desarrollo e implementación de vistas y controladores.',
-      'Implementación de funcionalidades en una aplicación web con Angular y .NET.',
-    ],
-    stack: ['.NET Framework', 'C#', 'jQuery', 'Bootstrap', 'SQL Server', 'Angular'],
-  },
+const experienceFacts: { id: ExperienceId; company: string }[] = [
+  { id: 'tivit-fullstack', company: 'Tivit Latam' },
+  { id: 'tivit-intern', company: 'Tivit Latam' },
+  { id: 'grupo-lucky', company: 'Grupo Lucky' },
 ];
 
-export const education: Education[] = [
-  {
-    institution: 'Universidad Privada del Norte',
-    program: 'Ingeniería de Sistemas',
-    period: 'Mar 2024 — Dic 2027 · En curso',
-  },
-  {
-    institution: 'Cibertec',
-    program: 'Computación e Informática',
-    period: 'Mar 2021 — Dic 2023',
-    note: 'Carrera de 3 años enfocada en el desarrollo de software, modelado de sistemas, metodologías ágiles y aplicaciones web.',
-  },
-  {
-    institution: 'Silabuz',
-    program: 'Bootcamp de desarrollo backend con Python',
-    period: 'Oct 2022 — Feb 2023',
-    note: 'Django, Flask, conceptos básicos de AWS y contenedores con Docker.',
-  },
+const educationFacts: { id: EducationId; institution: string }[] = [
+  { id: 'upn', institution: 'Universidad Privada del Norte' },
+  { id: 'cibertec', institution: 'Cibertec' },
+  { id: 'silabuz', institution: 'Silabuz' },
 ];
 
 const projectImages = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.webp', {
@@ -148,85 +253,91 @@ function projectImage(file: string): ImageMetadata {
   return image.default;
 }
 
-export const projects: Project[] = [
+interface ProjectFact {
+  id: ProjectId;
+  type: ProjectType;
+  stack: string[];
+  repo: string;
+  image: ImageMetadata;
+  contain?: boolean;
+}
+
+const projectFacts: ProjectFact[] = [
   {
-    name: 'Comandas MVC',
-    summary: 'Aplicación web con Java y Spring Boot y patrón MVC para gestionar comandas en restaurantes.',
-    type: 'Full-stack',
+    id: 'comandas-mvc',
+    type: 'fullstack',
     stack: ['Java', 'Spring Boot'],
     repo: 'https://github.com/Rodolfo-Andre/sistema-de-comandas-mvc',
     image: projectImage('project-1'),
   },
   {
-    name: 'Comandas Cliente',
-    summary: 'Frontend con Next.js y MUI que consume la API del servidor.',
-    type: 'Frontend',
+    id: 'comandas-cliente',
+    type: 'frontend',
     stack: ['Next.js', 'MUI'],
     repo: 'https://github.com/Rodolfo-Andre/sistema-de-comandas-cliente',
     image: projectImage('project-2'),
   },
   {
-    name: 'Comandas Servidor',
-    summary: 'API con C# y ASP.NET Core, autenticación JWT y autorización por roles.',
-    type: 'Backend',
+    id: 'comandas-servidor',
+    type: 'backend',
     stack: ['C#', 'ASP.NET Core', 'JWT'],
     repo: 'https://github.com/Rodolfo-Andre/sistema-de-comandas-servidor',
     image: projectImage('project-3'),
   },
   {
-    name: 'Comandas Móvil',
-    summary: 'App en Kotlin con Firebase, SQLite y un servicio REST en Spring.',
-    type: 'Móvil',
+    id: 'comandas-movil',
+    type: 'mobile',
     stack: ['Kotlin', 'Firebase', 'SQLite'],
     repo: 'https://github.com/Rodolfo-Andre/sistema-de-comandas-movil',
     image: projectImage('project-4'),
     contain: true,
   },
   {
-    name: 'CRUD de mascotas',
-    summary: 'Flask con interfaz web y API documentada con Swagger.',
-    type: 'Backend',
+    id: 'crud-mascotas',
+    type: 'backend',
     stack: ['Python', 'Flask', 'Swagger'],
     repo: 'https://github.com/Rodolfo-Andre/flask-application',
     image: projectImage('project-5'),
   },
   {
-    name: 'Makako Burger',
-    summary: 'Sitio de comida rápida con promociones y carrito de compras.',
-    type: 'Frontend',
+    id: 'makako-burger',
+    type: 'frontend',
     stack: ['HTML', 'CSS', 'JavaScript'],
     repo: 'https://github.com/Rodolfo-Andre/makako-burger',
     image: projectImage('project-6'),
   },
   {
-    name: 'Empleados · frontend',
-    summary: 'Cliente React con Formik, Axios y Bootstrap.',
-    type: 'Frontend',
+    id: 'empleados-frontend',
+    type: 'frontend',
     stack: ['React', 'Formik', 'Axios'],
     repo: 'https://github.com/Rodolfo-Andre/empleados-frontend-reactjs',
     image: projectImage('project-7'),
   },
   {
-    name: 'Empleados · backend',
-    summary: 'API paginada con Django REST y autenticación JWT (Simple JWT).',
-    type: 'Backend',
+    id: 'empleados-backend',
+    type: 'backend',
     stack: ['Python', 'Django REST', 'JWT'],
     repo: 'https://github.com/Rodolfo-Andre/empleados-backend-django',
     image: projectImage('project-8'),
   },
   {
-    name: 'Autenticación con Supabase',
-    summary: 'Login con email, Google y GitHub en React y TypeScript.',
-    type: 'Frontend',
+    id: 'supabase-auth',
+    type: 'frontend',
     stack: ['React', 'TypeScript', 'Supabase'],
     repo: 'https://github.com/Rodolfo-Andre/ejemplo-de-autenticacion',
     image: projectImage('project-9'),
   },
 ];
 
-export const techGroups: TechGroup[] = [
+interface TechGroupFact {
+  id: TechGroupId;
+  color: TechColor;
+  items: TechItem[];
+}
+
+const techGroupFacts: TechGroupFact[] = [
   {
-    name: 'Backend',
+    id: 'backend',
     color: 'violeta',
     items: [
       { name: 'C# / .NET', level: 3 },
@@ -235,7 +346,7 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    name: 'Frontend',
+    id: 'frontend',
     color: 'turquesa',
     items: [
       { name: 'Angular / TypeScript', level: 3 },
@@ -244,7 +355,7 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    name: 'Datos',
+    id: 'data',
     color: 'tinta',
     items: [
       { name: 'SQL Server', level: 3 },
@@ -254,18 +365,33 @@ export const techGroups: TechGroup[] = [
   },
 ];
 
-export const alsoUsed: string[] = [
-  'SonarQube',
-  'AWS',
-  'Docker',
-  'Git',
-  '.NET Framework',
-  'jQuery',
-  'Bootstrap',
-  'Tailwind CSS',
-  'Kotlin',
-  'IIS',
-  'JWT',
-  'Swagger',
-  'Microservicios',
-];
+function buildSite(locale: Locale): Site {
+  const copy = copies[locale];
+  const info = localeInfo[locale];
+
+  return {
+    locale,
+    info,
+    path: info.path,
+    copy,
+    profile: { ...baseProfile, ...copy.profile },
+    experience: experienceFacts.map((fact) => ({ ...fact, ...copy.experience[fact.id] })),
+    education: educationFacts.map((fact) => ({ ...fact, ...copy.education[fact.id] })),
+    projects: projectFacts.map((fact) => ({
+      ...fact,
+      ...copy.projects[fact.id],
+      typeLabel: copy.ui.projects.types[fact.type],
+    })),
+    techGroups: techGroupFacts.map((fact) => ({ ...fact, name: copy.techGroups[fact.id] })),
+    alsoUsed: copy.alsoUsed,
+  };
+}
+
+const sites: Record<Locale, Site> = {
+  es: buildSite('es'),
+  en: buildSite('en'),
+};
+
+export function getSite(locale: Locale): Site {
+  return sites[locale];
+}

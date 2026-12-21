@@ -2,7 +2,7 @@
 
 # Portafolio · Rodolfo Caballero
 
-Sitio estático en **Astro**. Sin frameworks de UI, con animaciones de scroll hechas en CSS y un único script de cliente.
+Sitio estático bilingüe en **Astro** (español en `/esp/` e inglés en `/eng/`). Sin frameworks de UI, con animaciones de scroll hechas en CSS y un único script de cliente.
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
@@ -28,6 +28,7 @@ Sitio estático en **Astro**. Sin frameworks de UI, con animaciones de scroll he
 | Lenguaje | TypeScript estricto |
 | Estilos | CSS nativo con variables, estilos acotados por componente |
 | Tipografías | Bricolage Grotesque e IBM Plex Mono (Fontsource) |
+| Idiomas | Rutas estáticas `/esp/` y `/eng/`, diccionarios TypeScript tipados, selector nativo `<details>` |
 | Calidad | ESLint 10, `@astrojs/check`, Playwright |
 
 ## Empezar
@@ -39,7 +40,7 @@ npm install
 npm run dev
 ```
 
-El sitio queda en http://localhost:4321.
+El sitio queda en http://localhost:4321 y la raíz redirige a `/esp/`.
 
 ## Scripts
 
@@ -50,7 +51,7 @@ El sitio queda en http://localhost:4321.
 | `npm run preview` | Sirve `dist/` en local |
 | `npm run lint` | Analiza el código con ESLint (`lint:fix` corrige lo automático) |
 | `npm run check` | Diagnóstico de tipos y de archivos `.astro` |
-| `npm run qa` | Pruebas de Playwright a 360, 768 y 1280 px, con reducir movimiento y 404 |
+| `npm run qa` | Pruebas de Playwright a 360, 768 y 1280 px, en ambos idiomas, con selector, reducir movimiento y 404 |
 | `npm run og` | Regenera `public/og.png` desde el sitio compilado (ejecuta antes `npm run build`) |
 
 Antes de subir cambios: `npm run lint && npm run check && npm run build`.
@@ -60,18 +61,30 @@ Antes de subir cambios: `npm run lint && npm run check && npm run build`.
 ```
 src/
 ├── assets/projects/      capturas .webp optimizadas con astro:assets
-├── components/           Header, Hero, Experiencia, Proyectos,
-│                         Tecnologias, Contacto, Footer
-├── data/site.ts          todo el contenido y sus tipos
-├── layouts/Layout.astro  head, SEO, fuentes, salto al contenido
-├── pages/                index.astro, 404.astro, robots.txt.ts
+├── components/           Header, LanguageSelector, LocaleIcon, Hero, Experiencia,
+│                         Proyectos, Tecnologias, Contacto, Footer
+├── data/site.ts          datos estructurales, locales y tipos
+├── data/locales/         es.ts y en.ts: interfaz y contenido traducido
+├── layouts/Layout.astro  head, SEO localizado, fuentes, salto al contenido
+├── pages/                [lang]/index.astro, 404.astro, robots.txt.ts
 ├── scripts/reveal.ts     único script de cliente
 └── styles/global.css     variables y estilos base
-public/                   CV.pdf, og.png, favicon.svg
+public/                   CV.pdf, og.png, favicon.svg, _redirects
+vercel.json               redirección permanente de / a /esp/
 scripts/generate-og.mjs   captura el hero compilado para la imagen social
-tests/visual.spec.ts      pruebas visuales y de movimiento
+tests/visual.spec.ts      pruebas visuales, de idiomas, SEO y movimiento
 eslint.config.mjs         configuración de ESLint
 ```
+
+## Idiomas y rutas
+
+- `/esp/` es la versión por defecto (español, `lang="es"`, `og:locale="es_PE"`).
+- `/eng/` es la versión en inglés (`lang="en"`, `og:locale="en_US"`).
+- `/` redirige permanentemente a `/esp/`. En Vercel lo resuelve `vercel.json` (308); en Netlify y Cloudflare Pages, `public/_redirects` (301). En un hosting sin configuración de redirecciones, `dist/index.html` aplica una redirección por meta refresh con `canonical` y `noindex`.
+- El selector del encabezado usa `<details>`/`<summary>` (sin JavaScript), con banderas SVG en línea y nombres localizados: «Español / Inglés» en español y «Spanish / English» en inglés.
+- Ambas páginas comparten la misma plantilla, la misma imagen Open Graph y el mismo `CV.pdf`. El texto editorial vive en `src/data/locales/es.ts`; su traducción, en `en.ts`. Fechas, empresas, proyectos, stack, niveles, enlaces y datos de contacto se definen una sola vez en `src/data/site.ts`.
+- La **404** es un único `404.html` con ambos idiomas: muestra inglés si la ruta empieza por `/eng/` y español en el resto (también sin JavaScript). El idioma elegido actualiza `lang`, título, descripción, encabezado, contenido, enlace de vuelta y salto al contenido.
+- Canonical, `hreflang` (`es`, `en` y `x-default` → `/esp/`), `og:locale` y el sitemap con enlaces alternos se generan en el build.
 
 ## Pruebas
 
@@ -96,6 +109,8 @@ SITE_URL=https://tu-dominio.com npm run build
 ```
 
 En PowerShell: `$env:SITE_URL="https://tu-dominio.com"; npm run build`. Sin variables, el build usa `http://localhost:4321`, válido para desarrollo pero no para publicar.
+
+La redirección de la raíz viaja con el sitio: `vercel.json` para Vercel y `dist/_redirects` (copiado desde `public/_redirects`) para Netlify y Cloudflare Pages. Si el hosting no interpreta ninguno de los dos, mantiene la redirección por meta refresh de `dist/index.html`. Tras publicar, comprueba `/`, `/esp/`, `/eng/`, los `hreflang`, `sitemap-index.xml`, `robots.txt` y `og.png`.
 
 ## Compatibilidad de las animaciones
 

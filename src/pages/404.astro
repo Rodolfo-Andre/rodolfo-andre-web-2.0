@@ -2,28 +2,104 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { defaultLocale, getSite, locales } from '../data/site';
+
+// La 404 es un único HTML estático que el hosting sirve para cualquier ruta
+// inexistente. Se renderizan ambos idiomas y un script mínimo elige el inglés
+// cuando la ruta cuelga de /eng/; sin JavaScript queda la versión española.
+const base = getSite(defaultLocale);
+const panels = locales.map((locale) => {
+  const site = getSite(locale);
+  return {
+    locale,
+    site,
+    text: site.copy.ui.notFound,
+    mainId: locale === defaultLocale ? 'contenido' : `contenido-${locale}`,
+  };
+});
 ---
 
 <Layout
-  title="Página no encontrada — Rodolfo Caballero"
-  description="La página que buscas no existe o cambió de lugar."
+  locale={defaultLocale}
+  title={base.copy.ui.notFound.metaTitle}
+  description={base.copy.ui.notFound.description}
   noindex
 >
-  <Header showProgress={false} />
-  <main id="contenido" class="notfound">
-    <div class="wrap">
-      <p class="code">404</p>
-      <h1>Página no encontrada</h1>
-      <p>La página que buscas no existe o cambió de lugar.</p>
-      <a class="btn" href="/">Volver al inicio</a>
-    </div>
-  </main>
-  <Footer />
+  <script is:inline slot="head">
+    if (location.pathname === '/eng' || location.pathname.startsWith('/eng/')) {
+      document.documentElement.lang = 'en';
+      document.documentElement.dataset.locale = 'en';
+    }
+  </script>
+
+  {
+    panels.map((panel) => (
+      <div
+        class="locale-panel"
+        data-locale-panel={panel.locale}
+        data-title={panel.text.metaTitle}
+        data-description={panel.text.description}
+        data-skip-label={panel.site.copy.ui.skipLink}
+      >
+        <Header locale={panel.locale} showProgress={false} />
+        <main id={panel.mainId} class="notfound">
+          <div class="wrap">
+            <p class="code">404</p>
+            <h1>{panel.text.heading}</h1>
+            <p>{panel.text.message}</p>
+            <a class="btn" href={panel.site.path}>{panel.text.backHome}</a>
+          </div>
+        </main>
+        <Footer locale={panel.locale} />
+      </div>
+    ))
+  }
+
+  <script is:inline>
+    (() => {
+      if (document.documentElement.dataset.locale !== 'en') return;
+      const panel = document.querySelector('[data-locale-panel="en"]');
+      if (!panel) return;
+
+      const title = panel.getAttribute('data-title');
+      const description = panel.getAttribute('data-description');
+      const skipLabel = panel.getAttribute('data-skip-label');
+
+      if (title) {
+        document.title = title;
+        document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+        document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+      }
+      if (description) {
+        document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+        document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+        document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
+      }
+
+      const skip = document.querySelector('a.skip');
+      if (skip) {
+        skip.setAttribute('href', '#contenido-en');
+        if (skipLabel) skip.textContent = skipLabel;
+      }
+    })();
+  </script>
 </Layout>
 
 <style>
+  .locale-panel[data-locale-panel='en'] {
+    display: none;
+  }
+
+  :global(html[data-locale='en']) .locale-panel[data-locale-panel='es'] {
+    display: none;
+  }
+
+  :global(html[data-locale='en']) .locale-panel[data-locale-panel='en'] {
+    display: block;
+  }
+
   .notfound {
-    min-height: calc(100svh - 3.5rem);
+    min-height: calc(100svh - var(--header-h));
     display: grid;
     align-items: center;
     padding-block: clamp(4rem, 10vw, 8rem);

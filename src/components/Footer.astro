@@ -1,5 +1,12 @@
 ---
-import { profile } from '../data/site';
+import { getSite, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { profile } = getSite(locale);
 ---
 
 <footer>
