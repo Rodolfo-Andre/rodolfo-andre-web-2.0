@@ -88,10 +88,13 @@ const links = [
     justify-content: flex-end;
   }
 
+  /* Se dibuja dentro del encabezado, justo encima de su borde inferior: así
+     la barra y la línea de separación no se pisan en ningún ancho ni densidad
+     de pantalla. */
   .prog {
     position: absolute;
     left: 0;
-    bottom: -1px;
+    bottom: 0;
     height: 3px;
     width: 100%;
     background: var(--violeta);
@@ -107,6 +110,7 @@ const links = [
         'nav nav';
       column-gap: 0.75rem;
       align-content: center;
+      padding-block: 0.375rem;
     }
 
     .brand {

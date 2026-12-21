@@ -163,6 +163,9 @@ test('el selector de idioma cabe y se usa a 360 px', async ({ page }) => {
   await page.goto('/esp/', { waitUntil: 'networkidle' });
   const selector = page.locator('details.language');
   const summary = selector.locator('summary');
+  const summaryBox = await summary.boundingBox();
+  expect(summaryBox).not.toBeNull();
+  expect(summaryBox!.y).toBeGreaterThanOrEqual(4);
   await summary.click();
 
   const menu = selector.locator('.menu');
@@ -180,6 +183,40 @@ test('el selector de idioma cabe y se usa a 360 px', async ({ page }) => {
   await englishLink.click();
   await expect(page).toHaveURL(/\/eng\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('en móvil la barra de progreso no tapa el borde inferior del encabezado', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/esp/', { waitUntil: 'networkidle' });
+
+  await page.locator('#contacto').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+
+  const geometry = await page.evaluate(() => {
+    const header = document.querySelector('header')!;
+    const headerRect = header.getBoundingClientRect();
+    const progRect = document.querySelector('.prog')!.getBoundingClientRect();
+    const root = getComputedStyle(document.documentElement);
+    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const declaredHeader = parseFloat(root.getPropertyValue('--header-h')) * rootFontSize;
+    return {
+      headerHeight: headerRect.height,
+      declaredHeader,
+      headerBottom: headerRect.bottom,
+      border: parseFloat(getComputedStyle(header).borderBottomWidth),
+      progBottom: progRect.bottom,
+      progHeight: progRect.height,
+    };
+  });
+
+  expect(Math.abs(geometry.headerHeight - geometry.declaredHeader)).toBeLessThanOrEqual(2);
+  expect(geometry.progHeight).toBe(3);
+  // El borde ocupa la última franja del encabezado; la barra termina por encima.
+  expect(geometry.progBottom).toBeLessThanOrEqual(geometry.headerBottom - geometry.border + 0.01);
+  await expect(page.locator('footer')).toBeVisible();
+  await page.screenshot({ path: 'test-results/mobile-360-contacto.png' });
 });
 
 test('la versión en inglés conserva los datos profesionales y las secciones', async ({ page }) => {

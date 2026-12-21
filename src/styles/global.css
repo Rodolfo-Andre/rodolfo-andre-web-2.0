@@ -16,7 +16,8 @@
 
 @media (max-width: 600px) {
   :root {
-    --header-h: 5.5rem;
+    /* Dos filas de 44 px + 6 px de aire arriba y abajo. */
+    --header-h: 6.25rem;
   }
 }
 
