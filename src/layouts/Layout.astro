@@ -3,6 +3,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import {
   defaultLocale,
   getSite,
@@ -81,6 +82,7 @@ const languageLinks = locales.map((item) => ({ locale: item, ...localeInfo[item]
     <meta name="twitter:image:alt" content={`${profile.shortName}, ${profile.role}`} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Analytics />
     <slot name="head" />
   </head>
   <body>
