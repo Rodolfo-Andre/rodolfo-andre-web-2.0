@@ -10,6 +10,7 @@ import {
   locales,
   type Locale,
 } from '../data/site';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   locale?: Locale;
@@ -86,5 +87,6 @@ const languageLinks = locales.map((item) => ({ locale: item, ...localeInfo[item]
   <body>
     <a class="skip" href="#contenido">{copy.ui.skipLink}</a>
     <slot />
+    <SpeedInsights />
   </body>
 </html>
