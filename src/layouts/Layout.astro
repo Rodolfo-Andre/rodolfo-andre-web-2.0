@@ -36,6 +36,50 @@ const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL('/og.png', site);
 const alternates = locales.filter((item) => item !== locale);
 const languageLinks = locales.map((item) => ({ locale: item, ...localeInfo[item] }));
+const websiteUrl = new URL(localeInfo[defaultLocale].path, site).href;
+const websiteId = new URL('/#website', site).href;
+const personId = new URL('/#person', site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: websiteUrl,
+      name: profile.shortName,
+      inLanguage: locales.map((item) => localeInfo[item].htmlLang),
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical.href}#page`,
+      url: canonical.href,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: info.htmlLang,
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      alternateName: profile.shortName,
+      jobTitle: profile.role,
+      description: profile.description,
+      url: websiteUrl,
+      image: ogImage.href,
+      email: `mailto:${profile.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: profile.location,
+        addressCountry: 'PE',
+      },
+      sameAs: [profile.github, profile.linkedin],
+      knowsAbout: content.techGroups.flatMap((group) => group.items.map((item) => item.name)),
+    },
+  ],
+};
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -60,6 +104,8 @@ const languageLinks = locales.map((item) => ({ locale: item, ...localeInfo[item]
             hreflang="x-default"
             href={new URL(localeInfo[defaultLocale].path, site).href}
           />
+          {/* eslint-disable-next-line astro/no-set-html-directive */}
+          <script type="application/ld+json" set:html={jsonLd} />
         </>
       )
     }

@@ -261,6 +261,28 @@ test('el sitemap incluye ambos idiomas con enlaces alternos', async ({ request }
   expect(sitemap).toContain('hreflang="en"');
 });
 
+test('los datos estructurados identifican el perfil y el sitio', async ({ page }) => {
+  for (const locale of ['esp', 'eng'] as const) {
+    await page.goto(`/${locale}/`, { waitUntil: 'domcontentloaded' });
+    const jsonLd = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluate((node) => JSON.parse(node.textContent ?? '{}'));
+    const graph = jsonLd['@graph'] as Array<Record<string, unknown>>;
+    const person = graph.find((item) => item['@type'] === 'Person');
+    const profilePage = graph.find((item) => item['@type'] === 'ProfilePage');
+
+    expect(person?.name).toBe('Rodolfo Andre Caballero Vilela');
+    expect(person?.alternateName).toBe('Rodolfo Caballero');
+    expect(person?.jobTitle).toBe(locale === 'esp' ? 'Desarrollador de software' : 'Software developer');
+    expect(person?.sameAs).toEqual([
+      'https://github.com/Rodolfo-Andre',
+      'https://www.linkedin.com/in/rodolfo-andre-caballero-vilela-82780a238/',
+    ]);
+    expect(String(profilePage?.url)).toMatch(new RegExp(`/${locale}/$`));
+    expect(profilePage?.inLanguage).toBe(locale === 'esp' ? 'es' : 'en');
+  }
+});
+
 test('las secciones se revelan al entrar en pantalla', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/esp/', { waitUntil: 'networkidle' });
