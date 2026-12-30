@@ -6,7 +6,7 @@ export type Locale = 'es' | 'en';
 
 export type ProjectType = 'fullstack' | 'frontend' | 'backend' | 'mobile';
 
-export type TechColor = 'cobalto' | 'coral' | 'acido';
+export type TechColor = 'cobalto' | 'coral' | 'violeta';
 
 export type TechLevel = 1 | 2 | 3 | 4;
 
@@ -386,7 +386,7 @@ const techGroupFacts: TechGroupFact[] = [
   },
   {
     id: 'data',
-    color: 'acido',
+    color: 'violeta',
     items: [
       { name: 'SQL Server', level: 3 },
       { name: 'MySQL', level: 2 },

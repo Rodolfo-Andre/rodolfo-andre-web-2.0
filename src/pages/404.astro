@@ -54,7 +54,7 @@ const panels = locales.map((locale) => {
               </p>
               <h1>{panel.text.heading}</h1>
               <p class="nf-message">{panel.text.message}</p>
-              <a class="h-btn h-btn--acid nf-btn" href={panel.site.path}>
+              <a class="h-btn h-btn--violeta nf-btn" href={panel.site.path}>
                 {panel.text.backHome}
                 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -159,8 +159,8 @@ const panels = locales.map((locale) => {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: var(--acido);
-    box-shadow: 0 0 0 4px rgba(216, 255, 77, 0.16);
+    background: var(--violeta-claro);
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.22);
   }
 
   h1 {
@@ -210,7 +210,7 @@ const panels = locales.map((locale) => {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--acido);
+    background: var(--violeta-claro);
   }
 
   .nf-ring--inner {
@@ -220,7 +220,7 @@ const panels = locales.map((locale) => {
 
   .nf-sweep {
     inset: 15.5%;
-    background: conic-gradient(from 20deg, transparent 0deg 250deg, var(--acido) 310deg, transparent 352deg);
+    background: conic-gradient(from 20deg, transparent 0deg 250deg, var(--violeta-claro) 310deg, transparent 352deg);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
   }
@@ -248,7 +248,7 @@ const panels = locales.map((locale) => {
   }
 
   .nf-mark span {
-    color: var(--acido);
+    color: var(--violeta-claro);
   }
 
   .nf-meta {

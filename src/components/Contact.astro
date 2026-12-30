@@ -92,9 +92,9 @@ const ui = copy.ui.contact;
   .contact {
     overflow: clip;
     background:
-      radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.3), transparent 22rem),
-      var(--acido);
-    color: var(--ink);
+      radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.38), transparent 24rem),
+      var(--violeta);
+    color: var(--hueso);
   }
 
   .contact::before {
@@ -104,11 +104,11 @@ const ui = copy.ui.contact;
     bottom: clamp(-22rem, -18vw, -8rem);
     width: clamp(22rem, 44vw, 44rem);
     aspect-ratio: 1;
-    border: 1px solid rgba(11, 14, 20, 0.22);
+    border: 1px solid rgba(242, 238, 227, 0.24);
     border-radius: 50%;
     box-shadow:
-      0 0 0 clamp(2rem, 5vw, 5rem) rgba(11, 14, 20, 0.045),
-      0 0 0 clamp(5rem, 11vw, 11rem) rgba(11, 14, 20, 0.03);
+      0 0 0 clamp(2rem, 5vw, 5rem) rgba(242, 238, 227, 0.05),
+      0 0 0 clamp(5rem, 11vw, 11rem) rgba(242, 238, 227, 0.035);
     pointer-events: none;
   }
 
@@ -118,7 +118,7 @@ const ui = copy.ui.contact;
   }
 
   .contact .h-kicker {
-    color: var(--cobalto-texto);
+    color: var(--violeta-humo);
   }
 
   .contact-head {
@@ -133,7 +133,7 @@ const ui = copy.ui.contact;
 
   .contact-lead {
     max-width: 27rem;
-    color: rgba(11, 14, 20, 0.82);
+    color: rgba(242, 238, 227, 0.88);
     font-size: clamp(1.1rem, 1.8vw, 1.5rem);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -155,7 +155,7 @@ const ui = copy.ui.contact;
 
   .mail-label {
     margin: 0;
-    color: var(--ink);
+    color: rgba(242, 238, 227, 0.86);
     font: 500 0.76rem/1 var(--m);
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -167,10 +167,10 @@ const ui = copy.ui.contact;
     gap: 0.45rem;
     min-height: 44px;
     padding: 0.5rem 0.95rem;
-    border: 1px solid rgba(11, 14, 20, 0.42);
+    border: 1px solid rgba(242, 238, 227, 0.55);
     border-radius: 999px;
     background: transparent;
-    color: var(--ink);
+    color: var(--hueso);
     font: 700 0.82rem/1 var(--f);
     cursor: pointer;
   }
@@ -209,7 +209,7 @@ const ui = copy.ui.contact;
   .mail {
     display: inline-block;
     max-width: 100%;
-    color: var(--ink);
+    color: var(--hueso);
     font-size: clamp(1.45rem, 6.7vw, 5.6rem);
     font-weight: 800;
     letter-spacing: -0.045em;
@@ -219,7 +219,7 @@ const ui = copy.ui.contact;
   }
 
   .mail:hover {
-    color: var(--cobalto-texto);
+    color: var(--violeta-humo);
   }
 
   .ct {
@@ -236,11 +236,11 @@ const ui = copy.ui.contact;
     align-items: flex-start;
     gap: 0.25rem;
     padding-top: 0.9rem;
-    border-top: 1px solid rgba(11, 14, 20, 0.28);
+    border-top: 1px solid rgba(242, 238, 227, 0.3);
   }
 
   .ct-label {
-    color: rgba(11, 14, 20, 0.72);
+    color: rgba(242, 238, 227, 0.82);
     font: 500 0.68rem/1.2 var(--m);
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -252,7 +252,7 @@ const ui = copy.ui.contact;
     align-items: center;
     gap: 0.35rem;
     min-height: 44px;
-    color: var(--ink);
+    color: var(--hueso);
     font-size: 1.02rem;
     font-weight: 650;
     text-decoration-thickness: 2px;
