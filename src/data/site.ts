@@ -6,7 +6,7 @@ export type Locale = 'es' | 'en';
 
 export type ProjectType = 'fullstack' | 'frontend' | 'backend' | 'mobile';
 
-export type TechColor = 'violeta' | 'turquesa' | 'tinta';
+export type TechColor = 'cobalto' | 'coral' | 'acido';
 
 export type TechLevel = 1 | 2 | 3 | 4;
 
@@ -133,9 +133,10 @@ export interface SiteCopy {
     skipLink: string;
     navLabel: string;
     nav: {
-      profile: string;
       projects: string;
       contact: string;
+      experience: string;
+      stack: string;
     };
     language: {
       label: string;
@@ -143,16 +144,29 @@ export interface SiteCopy {
       names: Record<Locale, string>;
     };
     hero: {
+      kicker: string;
       viewExperience: string;
       downloadCv: string;
+      summary: string;
+      orbit: string[];
+      stats: { value: string; label: string }[];
+      scroll: string;
     };
+    ticker: string[];
     experience: {
       heading: string;
+      kicker: string;
       timelineLabel: string;
+      educationKicker: string;
       educationHeading: string;
     };
     projects: {
       heading: string;
+      kicker: string;
+      lead: string;
+      hint: string;
+      swipeHint: string;
+      railLabel: string;
       imageAltPrefix: string;
       code: string;
       codeContext: string;
@@ -160,16 +174,32 @@ export interface SiteCopy {
     };
     technologies: {
       heading: string;
+      kicker: string;
+      lead: string;
       alsoUsedHeading: string;
       legend: string;
       levelNames: Record<TechLevel, string>;
     };
     contact: {
       heading: string;
+      kicker: string;
+      lead: string;
+      emailLabel: string;
+      phoneLabel: string;
+      locationLabel: string;
+      socialLabel: string;
+      copyEmail: string;
+      copied: string;
+      copyError: string;
+    };
+    footer: {
+      tagline: string;
+      backToTop: string;
     };
     notFound: {
       metaTitle: string;
       description: string;
+      kicker: string;
       heading: string;
       message: string;
       backHome: string;
@@ -338,7 +368,7 @@ interface TechGroupFact {
 const techGroupFacts: TechGroupFact[] = [
   {
     id: 'backend',
-    color: 'violeta',
+    color: 'cobalto',
     items: [
       { name: 'C# / .NET', level: 3 },
       { name: 'Java / Spring Boot', level: 2 },
@@ -347,7 +377,7 @@ const techGroupFacts: TechGroupFact[] = [
   },
   {
     id: 'frontend',
-    color: 'turquesa',
+    color: 'coral',
     items: [
       { name: 'Angular / TypeScript', level: 3 },
       { name: 'React', level: 2 },
@@ -356,7 +386,7 @@ const techGroupFacts: TechGroupFact[] = [
   },
   {
     id: 'data',
-    color: 'tinta',
+    color: 'acido',
     items: [
       { name: 'SQL Server', level: 3 },
       { name: 'MySQL', level: 2 },

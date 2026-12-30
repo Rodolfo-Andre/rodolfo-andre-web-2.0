@@ -10,7 +10,7 @@ Sitio estático bilingüe en **Astro** (español en `/esp/` e inglés en `/eng/`
 ![Playwright](https://img.shields.io/badge/QA-Playwright-2EAD33?logo=playwright&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%E2%89%A5%2022.23.4-5FA04E?logo=nodedotjs&logoColor=white)
 
-<img src=".github/assets/hero.webp" alt="Hero del portafolio con el nombre en tipografía grande y una mancha amarilla" width="860">
+<img src=".github/assets/hero.webp" alt="Hero del portafolio con el nombre en tipografía grande y un núcleo orbital" width="860">
 
 </div>
 
@@ -51,7 +51,7 @@ El sitio queda en http://localhost:4321 y la raíz redirige a `/esp/`.
 | `npm run preview` | Sirve `dist/` en local |
 | `npm run lint` | Analiza el código con ESLint (`lint:fix` corrige lo automático) |
 | `npm run check` | Diagnóstico de tipos y de archivos `.astro` |
-| `npm run qa` | Pruebas de Playwright a 360, 768 y 1280 px, en ambos idiomas, con selector, reducir movimiento y 404 |
+| `npm run qa` | Pruebas de Playwright a 360, 768 y 1280 px, en ambos idiomas, con selector, riel de Proyectos, clic en «Código», teclado, copiar correo, reducir movimiento, sin JavaScript y 404 |
 | `npm run og` | Regenera `public/og.png` desde el sitio compilado (ejecuta antes `npm run build`) |
 
 Antes de subir cambios: `npm run lint && npm run check && npm run build`.
@@ -61,14 +61,16 @@ Antes de subir cambios: `npm run lint && npm run check && npm run build`.
 ```
 src/
 ├── assets/projects/      capturas .webp optimizadas con astro:assets
-├── components/           Header, LanguageSelector, LocaleIcon, Hero, Experiencia,
-│                         Proyectos, Tecnologias, Contacto, Footer
+├── components/           HomeHeader, HomeLanguageSelector, LocaleIcon, Hero,
+│                         SignalStrip, Experience, Projects, Technologies,
+│                         Contact, SiteFooter
 ├── data/site.ts          datos estructurales, locales y tipos
 ├── data/locales/         es.ts y en.ts: interfaz y contenido traducido
 ├── layouts/Layout.astro  head, SEO localizado, fuentes, salto al contenido
-├── pages/                [lang]/index.astro, 404.astro, robots.txt.ts
+├── pages/                [lang]/index.astro, 404.astro (mismo diseño), robots.txt.ts
 ├── scripts/reveal.ts     único script de cliente
-└── styles/global.css     variables y estilos base
+├── styles/global.css     reset, tipografía base y utilidades
+└── styles/home.css       tokens y escenas de portada y 404 «Sistema en marcha»
 public/                   CV.pdf, og.png, favicon.svg, _redirects
 vercel.json               redirección permanente de / a /esp/
 scripts/generate-og.mjs   captura el hero compilado para la imagen social
@@ -83,7 +85,7 @@ eslint.config.mjs         configuración de ESLint
 - `/` redirige permanentemente a `/esp/`. En Vercel lo resuelve `vercel.json` (308); en Netlify y Cloudflare Pages, `public/_redirects` (301). En un hosting sin configuración de redirecciones, `dist/index.html` aplica una redirección por meta refresh con `canonical` y `noindex`.
 - El selector del encabezado usa `<details>`/`<summary>` (sin JavaScript), con banderas SVG en línea y nombres localizados: «Español / Inglés» en español y «Spanish / English» en inglés.
 - Ambas páginas comparten la misma plantilla, la misma imagen Open Graph y el mismo `CV.pdf`. El texto editorial vive en `src/data/locales/es.ts`; su traducción, en `en.ts`. Fechas, empresas, proyectos, stack, niveles, enlaces y datos de contacto se definen una sola vez en `src/data/site.ts`.
-- La **404** es un único `404.html` con ambos idiomas: muestra inglés si la ruta empieza por `/eng/` y español en el resto (también sin JavaScript). El idioma elegido actualiza `lang`, título, descripción, encabezado, contenido, enlace de vuelta y salto al contenido.
+- La **404** es un único `404.html` con ambos idiomas y el mismo lenguaje visual «Sistema en marcha»: muestra inglés si la ruta empieza por `/eng/` y español en el resto (también sin JavaScript). El idioma elegido actualiza `lang`, título, descripción, encabezado, contenido, enlace de vuelta y salto al contenido.
 - Canonical, `hreflang` (`es`, `en` y `x-default` → `/esp/`), `og:locale` y el sitemap con enlaces alternos se generan en el build.
 
 ## Pruebas

@@ -1,7 +1,8 @@
 ---
+import '../styles/home.css';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import HomeHeader from '../components/HomeHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { defaultLocale, getSite, locales } from '../data/site';
 
 // La 404 es un único HTML estático que el hosting sirve para cualquier ruta
@@ -24,6 +25,7 @@ const panels = locales.map((locale) => {
   title={base.copy.ui.notFound.metaTitle}
   description={base.copy.ui.notFound.description}
   noindex
+  themeColor="#0b0e14"
 >
   <script is:inline slot="head">
     if (location.pathname === '/eng' || location.pathname.startsWith('/eng/')) {
@@ -41,16 +43,37 @@ const panels = locales.map((locale) => {
         data-description={panel.text.description}
         data-skip-label={panel.site.copy.ui.skipLink}
       >
-        <Header locale={panel.locale} showProgress={false} />
+        <HomeHeader locale={panel.locale} showProgress={false} />
         <main id={panel.mainId} class="notfound">
-          <div class="wrap">
-            <p class="code">404</p>
-            <h1>{panel.text.heading}</h1>
-            <p>{panel.text.message}</p>
-            <a class="btn" href={panel.site.path}>{panel.text.backHome}</a>
+          <div class="nf-grid" aria-hidden="true"></div>
+          <div class="h-wrap nf-inner">
+            <div class="nf-copy">
+              <p class="h-kicker nf-kicker">
+                <span class="nf-dot" aria-hidden="true"></span>
+                {panel.text.kicker}
+              </p>
+              <h1>{panel.text.heading}</h1>
+              <p class="nf-message">{panel.text.message}</p>
+              <a class="h-btn h-btn--acid nf-btn" href={panel.site.path}>
+                {panel.text.backHome}
+                <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="nf-core" aria-hidden="true">
+              <span class="nf-ring nf-ring--outer"></span>
+              <span class="nf-ring nf-ring--inner"></span>
+              <span class="nf-sweep"></span>
+              <span class="nf-disk">
+                <span class="nf-mark">4<span>0</span>4</span>
+                <span class="nf-meta">00 / 404</span>
+              </span>
+            </div>
           </div>
         </main>
-        <Footer locale={panel.locale} />
+        <SiteFooter locale={panel.locale} showTop={false} />
       </div>
     ))
   }
@@ -99,31 +122,164 @@ const panels = locales.map((locale) => {
   }
 
   .notfound {
-    min-height: calc(100svh - var(--header-h));
+    position: relative;
     display: grid;
     align-items: center;
-    padding-block: clamp(4rem, 10vw, 8rem);
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + clamp(3.5rem, 8vw, 6rem));
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+    overflow: clip;
+    background:
+      radial-gradient(circle at 82% 58%, rgba(124, 140, 255, 0.18), transparent 30rem),
+      var(--noche);
+    color: var(--hueso);
   }
 
-  .code {
-    font: 500 1rem var(--m);
-    color: var(--violeta);
-    margin-bottom: 1rem;
+  .nf-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(242, 238, 227, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 238, 227, 0.055) 1px, transparent 1px);
+    background-size: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5.5rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 60%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 60%, transparent 96%);
+  }
+
+  .nf-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
+  }
+
+  .nf-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--acido);
+    box-shadow: 0 0 0 4px rgba(216, 255, 77, 0.16);
   }
 
   h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin-top: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-size: clamp(2.9rem, 9.5vw, 8.5rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
   }
 
-  p {
-    margin-top: 1.25rem;
-    color: var(--suave);
+  .nf-message {
+    max-width: 34rem;
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+    color: var(--niebla);
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.5;
   }
 
-  .btn {
-    margin-top: 2rem;
+  .nf-btn {
+    margin-top: clamp(1.75rem, 3.5vw, 2.25rem);
+  }
+
+  .nf-core {
+    position: relative;
+    justify-self: center;
+    width: min(15rem, 68vw);
+    aspect-ratio: 1;
+  }
+
+  .nf-ring,
+  .nf-sweep,
+  .nf-disk {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .nf-ring--outer {
+    inset: 0;
+    border: 1px dashed rgba(242, 238, 227, 0.3);
+  }
+
+  .nf-ring--outer::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--acido);
+  }
+
+  .nf-ring--inner {
+    inset: 8.5%;
+    border: 1px solid rgba(242, 238, 227, 0.16);
+  }
+
+  .nf-sweep {
+    inset: 15.5%;
+    background: conic-gradient(from 20deg, transparent 0deg 250deg, var(--acido) 310deg, transparent 352deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  }
+
+  .nf-disk {
+    inset: 17%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(242, 238, 227, 0.2);
+    background: radial-gradient(circle at 30% 24%, #2c3758 0%, #171e2f 44%, #0d1119 100%);
+    box-shadow:
+      inset 0 0 40px rgba(0, 0, 0, 0.45),
+      0 28px 60px rgba(0, 0, 0, 0.42);
+  }
+
+  .nf-mark {
+    color: var(--hueso);
+    font-size: clamp(3rem, 7vw, 4.75rem);
+    font-weight: 800;
+    letter-spacing: -0.09em;
+    line-height: 0.9;
+  }
+
+  .nf-mark span {
+    color: var(--acido);
+  }
+
+  .nf-meta {
+    margin-top: 0.5rem;
+    color: var(--niebla);
+    font: 500 0.62rem/1 var(--m);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 840px) {
+    .nf-inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .nf-core {
+      justify-self: end;
+      width: clamp(16rem, 26vw, 21rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nf-ring--outer {
+      animation: nfSpin 90s linear infinite;
+    }
+
+    @keyframes nfSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
   }
 </style>

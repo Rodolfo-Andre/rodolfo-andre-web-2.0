@@ -1,0 +1,438 @@
+---
+import { getSite, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { profile, experience, education, copy } = getSite(locale);
+const ui = copy.ui;
+
+// Los asteriscos de `profile.phrase` marcan las palabras clave. split() con un
+// grupo de captura deja los textos en posiciones pares y las claves en impares.
+let order = 0;
+const leadParts = profile.phrase.split(/\*(.+?)\*/).map((text, index) =>
+  index % 2 === 1 ? { text, order: order++ } : { text, order: -1 },
+);
+---
+
+<section class="exp h-section scene--paper" id="experiencia" aria-labelledby="titulo-experiencia">
+  <div class="h-wrap exp-layout">
+    <div class="exp-intro">
+      <p class="h-kicker">
+        <span class="idx" aria-hidden="true">01</span>
+        <span class="sep" aria-hidden="true">/</span>
+        {ui.experience.kicker}
+      </p>
+      <h2 id="titulo-experiencia">{ui.experience.heading}</h2>
+
+      <p class="lead">
+        {
+          leadParts.map((part) =>
+            part.order < 0 ? (
+              part.text
+            ) : (
+              <strong class={`k${(part.order % 3) + 1}`} style={`--n:${part.order}`}>
+                {part.text}
+              </strong>
+            ),
+          )
+        }
+      </p>
+
+      <div class="intro-mark" aria-hidden="true">
+        <span>01</span>
+        <i></i>
+        <span>04</span>
+      </div>
+    </div>
+
+    <div class="exp-main">
+      <ol class="timeline" aria-label={ui.experience.timelineLabel}>
+        {
+          experience.map((job, index) => (
+            <li class="timeline-item reveal" style={`--i:${index}; --d:${index}`}>
+              <div class="job-meta">
+                <p class="period">{job.period}</p>
+                <span class="job-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3>{job.company}</h3>
+              <p class="role">{job.role}</p>
+              <ul class="highlights">
+                {job.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+              <ul class="h-tags">
+                {job.stack.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="formacion" aria-labelledby="titulo-formacion">
+        <div class="edu-head">
+          <p class="h-kicker">
+            <span class="idx" aria-hidden="true">+</span>
+            <span class="sep" aria-hidden="true">/</span>
+            {ui.experience.educationKicker}
+          </p>
+          <h3 id="titulo-formacion">{ui.experience.educationHeading}</h3>
+        </div>
+
+        <ol class="edu-grid">
+          {
+            education.map((item, index) => (
+              <li class="reveal" style={`--d:${index}`}>
+                <span class="edu-num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p class="period">{item.period}</p>
+                <h4>{item.program}</h4>
+                <p class="institution">{item.institution}</p>
+                {item.note && <p class="note">{item.note}</p>}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp {
+    background:
+      linear-gradient(to bottom, rgba(11, 14, 20, 0.045), transparent 14rem),
+      var(--hueso);
+    --tag-line: rgba(11, 14, 20, 0.24);
+  }
+
+  .exp .h-kicker {
+    color: var(--cobalto-texto);
+  }
+
+  .exp-layout {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .exp .exp-intro h2 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.85rem, 5.8vw, 6.25rem);
+  }
+
+  .lead {
+    max-width: 27ch;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+  }
+
+  /* Estado final (sin movimiento o sin soporte): clave coloreada y marcada. */
+  .lead strong {
+    --mark: color-mix(in srgb, var(--k) 17%, transparent);
+    font-weight: inherit;
+    color: var(--k);
+    background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% 0.34em no-repeat;
+  }
+
+  .k1 {
+    --k: var(--cobalto-texto);
+  }
+
+  .k2 {
+    --k: var(--coral-texto);
+  }
+
+  .k3 {
+    --k: #1a2380;
+  }
+
+  .intro-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    color: var(--grafito);
+    font: 500 0.68rem/1 var(--m);
+    letter-spacing: 0.12em;
+  }
+
+  .intro-mark i {
+    width: 4.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline::before,
+  .timeline::after {
+    content: '';
+    position: absolute;
+    left: 0.42rem;
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 2px;
+    background: var(--linea-oscura);
+    transform-origin: top;
+  }
+
+  .timeline::after {
+    background: var(--cobalto-texto);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2.65rem;
+  }
+
+  .timeline-item + .timeline-item {
+    margin-top: 2.4rem;
+    padding-top: 2.2rem;
+    border-top: 1px solid var(--linea-oscura);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border: 2px solid var(--cobalto-texto);
+    border-radius: 50%;
+    background: var(--hueso);
+  }
+
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: 0.26rem;
+    top: 0.46rem;
+    width: 0.43rem;
+    height: 0.43rem;
+    border-radius: 50%;
+    background: var(--cobalto-texto);
+  }
+
+  .job-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .period {
+    margin: 0;
+    color: var(--grafito);
+    font: 500 0.76rem/1.4 var(--m);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .job-index {
+    color: rgba(11, 14, 20, 0.2);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+  }
+
+  .timeline h3 {
+    margin-top: 0.55rem;
+    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+    letter-spacing: -0.035em;
+  }
+
+  .role {
+    margin-top: 0.3rem;
+    color: var(--cobalto-texto);
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  .highlights {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--grafito);
+  }
+
+  .highlights li::marker {
+    color: var(--coral-texto);
+  }
+
+  .timeline .h-tags {
+    margin-top: 1.15rem;
+  }
+
+  .formacion {
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .edu-head h3 {
+    margin-top: 0.7rem;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    letter-spacing: -0.045em;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.75rem 1.5rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .edu-grid li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linea-oscura);
+  }
+
+  .edu-num {
+    position: absolute;
+    top: 0.9rem;
+    right: 0;
+    color: rgba(11, 14, 20, 0.22);
+    font: 500 0.7rem/1 var(--m);
+    letter-spacing: 0.1em;
+  }
+
+  .edu-grid h4 {
+    margin-top: 0.5rem;
+    padding-right: 1.5rem;
+    font-size: 1.06rem;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .institution {
+    margin-top: 0.3rem;
+    color: var(--grafito);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .note {
+    margin-top: 0.55rem;
+    color: var(--grafito);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 1040px) {
+    .exp-layout {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(3rem, 6vw, 6.5rem);
+      align-items: start;
+    }
+
+    .exp-intro {
+      position: sticky;
+      top: calc(var(--header-h) + 2.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .lead strong {
+        animation-name: resalta;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range:
+          cover calc(18% + var(--n) * 2%)
+          cover calc(38% + var(--n) * 2%);
+      }
+
+      @keyframes resalta {
+        from {
+          color: var(--ink);
+          background-size: 0 0.34em;
+        }
+
+        to {
+          color: var(--k);
+          background-size: 100% 0.34em;
+        }
+      }
+
+      /* La línea se pinta detrás de un frente fijo al 55 % de la pantalla
+         (45vh desde abajo): empieza cuando su tope cruza el frente y termina
+         cuando lo cruza su base (entry 45vh -> exit 45vh sobre la línea de
+         tiempo de la lista, no sobre el propio pseudo-elemento). Cada punto
+         usa el mismo frente: empieza a rellenarse 2.5rem antes y se completa
+         justo cuando el frente pasa por su centro. */
+      .timeline {
+        view-timeline-name: --experience;
+        view-timeline-axis: block;
+      }
+
+      .timeline::after {
+        animation-name: dibuja;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --experience;
+        animation-range: entry 45vh exit 45vh;
+      }
+
+      .timeline-item::after {
+        animation-name: punto;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range:
+          entry calc(45vh - 2.5rem)
+          entry calc(45vh + 0.215rem);
+      }
+
+      @keyframes dibuja {
+        from {
+          transform: scaleY(0);
+        }
+
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      @keyframes punto {
+        from {
+          transform: scale(0);
+        }
+
+        to {
+          transform: scale(1);
+        }
+      }
+    }
+  }
+</style>

@@ -1,12 +1,14 @@
 ---
+import '../../styles/home.css';
 import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
+import HomeHeader from '../../components/HomeHeader.astro';
 import Hero from '../../components/Hero.astro';
-import Experiencia from '../../components/Experiencia.astro';
-import Proyectos from '../../components/Proyectos.astro';
-import Tecnologias from '../../components/Tecnologias.astro';
-import Contacto from '../../components/Contacto.astro';
-import Footer from '../../components/Footer.astro';
+import SignalStrip from '../../components/SignalStrip.astro';
+import Experience from '../../components/Experience.astro';
+import Projects from '../../components/Projects.astro';
+import Technologies from '../../components/Technologies.astro';
+import Contact from '../../components/Contact.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 import { localeInfo, locales, type Locale } from '../../data/site';
 
 export function getStaticPaths() {
@@ -23,16 +25,17 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<Layout locale={locale}>
-  <Header locale={locale} />
-  <main id="contenido">
+<Layout locale={locale} themeColor="#0b0e14">
+  <HomeHeader locale={locale} />
+  <main id="contenido" class="home-main">
     <Hero locale={locale} />
-    <Experiencia locale={locale} />
-    <Proyectos locale={locale} />
-    <Tecnologias locale={locale} />
-    <Contacto locale={locale} />
+    <SignalStrip locale={locale} />
+    <Experience locale={locale} />
+    <Projects locale={locale} />
+    <Technologies locale={locale} />
+    <Contact locale={locale} />
   </main>
-  <Footer locale={locale} />
+  <SiteFooter locale={locale} />
 
   <script>
     import '../../scripts/reveal';

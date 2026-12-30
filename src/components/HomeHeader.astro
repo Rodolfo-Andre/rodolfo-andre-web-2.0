@@ -1,0 +1,235 @@
+---
+import { getSite, type Locale } from '../data/site';
+import HomeLanguageSelector from './HomeLanguageSelector.astro';
+
+interface Props {
+  locale: Locale;
+  showProgress?: boolean;
+}
+
+const { locale, showProgress = true } = Astro.props;
+const site = getSite(locale);
+const { profile, copy, path } = site;
+const ui = copy.ui;
+
+const links = [
+  { href: `${path}#experiencia`, label: ui.nav.experience, id: 'experiencia' },
+  { href: `${path}#proyectos`, label: ui.nav.projects, id: 'proyectos' },
+  { href: `${path}#tecnologias`, label: ui.nav.stack, id: 'tecnologias' },
+  { href: `${path}#contacto`, label: ui.nav.contact, id: 'contacto' },
+];
+---
+
+<header class="site-header">
+  <div class="h-wrap bar">
+    <a class="brand" href={`${path}#inicio`} aria-label={`${profile.shortName} — ${ui.hero.kicker}`}>
+      <span class="brand-mark" aria-hidden="true">RA</span>
+      <span class="brand-name">{profile.shortName}</span>
+    </a>
+
+    <nav aria-label={ui.navLabel}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} data-nav={link.id}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="lang-slot">
+      <HomeLanguageSelector locale={locale} />
+    </div>
+  </div>
+  {showProgress && <div class="prog" id="prog" aria-hidden="true"></div>}
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: var(--header-h);
+    background: rgba(11, 14, 20, 0.86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--linea-clara);
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: clamp(1rem, 3vw, 2.75rem);
+    height: 100%;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    justify-self: start;
+    color: var(--hueso);
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.55rem;
+    background: var(--acido);
+    color: var(--ink);
+    font: 800 0.82rem/1 var(--f);
+    letter-spacing: -0.04em;
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.1rem;
+    color: var(--niebla);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.48rem;
+    height: 2px;
+    background: var(--acido);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  nav a:hover,
+  nav a[aria-current='location'] {
+    color: var(--hueso);
+  }
+
+  nav a:hover::after,
+  nav a[aria-current='location']::after {
+    transform: scaleX(1);
+  }
+
+  .lang-slot {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .prog {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--acido);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  @media (max-width: 720px) {
+    .bar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'brand lang'
+        'nav nav';
+      align-content: center;
+      row-gap: 0;
+      column-gap: 0.75rem;
+      padding-block: 0.25rem;
+    }
+
+    .brand {
+      grid-area: brand;
+      font-size: 0.95rem;
+    }
+
+    .lang-slot {
+      grid-area: lang;
+    }
+
+    nav {
+      grid-area: nav;
+    }
+
+    nav ul {
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    nav a {
+      font-size: 0.8rem;
+      min-height: 44px;
+    }
+
+    nav a::after {
+      bottom: 0.38rem;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .brand-name {
+      font-size: 0.88rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-mark {
+      transition: transform 0.25s var(--ease);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-6deg);
+    }
+
+    nav a::after {
+      transition: transform 0.25s var(--ease);
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .prog {
+        animation-name: prog;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+      }
+
+      @keyframes prog {
+        to {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prog {
+      display: none;
+    }
+  }
+</style>

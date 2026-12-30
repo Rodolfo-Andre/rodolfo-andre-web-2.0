@@ -1,0 +1,304 @@
+---
+import { getSite, type Locale, type TechColor } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { techGroups, alsoUsed, copy } = getSite(locale);
+const ui = copy.ui.technologies;
+
+const colorMap: Record<TechColor, string> = {
+  cobalto: '--cobalto',
+  coral: '--coral',
+  acido: '--acido',
+};
+---
+
+<section class="tech h-section" id="tecnologias" aria-labelledby="titulo-tecnologias">
+  <div class="h-wrap tech-inner">
+    <header class="tech-head">
+      <div>
+        <p class="h-kicker">
+          <span class="idx" aria-hidden="true">03</span>
+          <span class="sep" aria-hidden="true">/</span>
+          {ui.kicker}
+        </p>
+        <h2 id="titulo-tecnologias">{ui.heading}</h2>
+      </div>
+      <p class="tech-lead">{ui.lead}</p>
+    </header>
+
+    <div class="grupos">
+      {
+        techGroups.map((group, groupIndex) => (
+          <section
+            class="tech-group reveal"
+            style={`--k:var(${colorMap[group.color]}); --d:${groupIndex}`}
+            aria-labelledby={`grupo-${group.id}`}
+          >
+            <div class="group-head">
+              <span class="group-num" aria-hidden="true">
+                {String(groupIndex + 1).padStart(2, '0')}
+              </span>
+              <h3 id={`grupo-${group.id}`}>{group.name}</h3>
+            </div>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <span class="tech-name">{item.name}</span>
+                  <span class="n" role="img" aria-label={ui.levelNames[item.level]}>
+                    {[1, 2, 3, 4].map((level) => (
+                      <i
+                        class:list={[level <= item.level && 'on']}
+                        style={`--b:${level - 1}`}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="tambien reveal">
+      <h3>{ui.alsoUsedHeading}</h3>
+      <ul class="h-tags">
+        {alsoUsed.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <p class="ley">{ui.legend}</p>
+  </div>
+</section>
+
+<style>
+  .tech {
+    --tech-muted: #c7c6e6;
+    overflow: clip;
+    background:
+      linear-gradient(to right, rgba(242, 238, 227, 0.05) 1px, transparent 1px) 0 0 / clamp(3rem, 6vw, 5.5rem) 100%,
+      radial-gradient(circle at 88% 8%, rgba(124, 140, 255, 0.38), transparent 30rem),
+      linear-gradient(160deg, var(--indigo) 0%, var(--indigo-2) 100%);
+    color: var(--hueso);
+  }
+
+  .tech::before {
+    content: '03';
+    position: absolute;
+    right: -0.04em;
+    top: -0.08em;
+    color: rgba(242, 238, 227, 0.05);
+    font-size: clamp(9rem, 27vw, 26rem);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 0.8;
+    pointer-events: none;
+  }
+
+  .tech-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tech-head {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  .tech .tech-head h2 {
+    margin-top: 1rem;
+  }
+
+  .tech-lead {
+    max-width: 29rem;
+    color: var(--tech-muted);
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.42;
+  }
+
+  .grupos {
+    display: grid;
+    gap: 2.75rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .tech-group {
+    padding-top: 1.15rem;
+    border-top: 2px solid var(--k);
+  }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+
+  .group-num {
+    color: var(--k);
+    font: 500 0.72rem/1 var(--m);
+    letter-spacing: 0.1em;
+  }
+
+  .tech-group h3 {
+    font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+    letter-spacing: -0.035em;
+    color: var(--hueso);
+  }
+
+  .tech-group ul {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tech-group li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgba(242, 238, 227, 0.15);
+  }
+
+  .tech-name {
+    font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .n {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: 0.22rem;
+    height: 1.05rem;
+  }
+
+  .n i {
+    display: block;
+    width: 0.38rem;
+    height: 1rem;
+    border: 1px solid var(--k);
+    border-radius: 999px;
+    background: transparent;
+    opacity: 0.45;
+  }
+
+  .n i.on {
+    background: var(--k);
+    opacity: 1;
+    transform-origin: bottom;
+  }
+
+  .tambien {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(242, 238, 227, 0.22);
+  }
+
+  .tambien h3 {
+    color: var(--acido);
+    font: 500 0.78rem/1 var(--m);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tambien .h-tags {
+    --tag-line: rgba(242, 238, 227, 0.26);
+  }
+
+  .tambien .h-tags li {
+    padding: 0.5rem 0.68rem;
+    color: var(--hueso);
+    font-size: 0.74rem;
+  }
+
+  .ley {
+    margin-top: 1.75rem;
+    color: var(--tech-muted);
+    font-size: 0.82rem;
+  }
+
+  @media (min-width: 900px) {
+    .tech-head {
+      grid-template-columns: minmax(0, 1fr) minmax(17rem, 29rem);
+      gap: clamp(2rem, 6vw, 6rem);
+    }
+
+    .grupos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3.2vw, 3.25rem);
+    }
+
+    .tambien {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .n i.on {
+      transition:
+        transform 0.35s var(--ease),
+        opacity 0.35s var(--ease);
+    }
+
+    .tech-group li:hover .n i.on {
+      transform: scaleY(1.22);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .tech-group:not(.in) .n i.on {
+      opacity: 0.25;
+      transform: scaleY(0.25);
+    }
+
+    :global(html.js) .tech-group.in .n i.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    :global(html.js) .tech-group .n i.on {
+      transition:
+        transform 0.45s var(--ease),
+        opacity 0.45s var(--ease);
+      transition-delay: calc(var(--b) * 70ms);
+    }
+
+    @supports (animation-timeline: view()) {
+      .n i.on {
+        animation-name: nivel;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range:
+          cover calc(14% + var(--b) * 2%)
+          cover calc(30% + var(--b) * 2%);
+        transition: none;
+      }
+
+      @keyframes nivel {
+        from {
+          opacity: 0.22;
+          transform: scaleY(0.22);
+        }
+
+        to {
+          opacity: 1;
+          transform: scaleY(1);
+        }
+      }
+    }
+  }
+</style>

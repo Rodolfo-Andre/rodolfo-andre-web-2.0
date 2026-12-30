@@ -1,0 +1,103 @@
+---
+import { getSite, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ticker } = getSite(locale).copy.ui;
+---
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    {
+      [0, 1].map(() => (
+        <ul class="strip-list">
+          {ticker.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .strip {
+    position: relative;
+    z-index: 2;
+    overflow: clip;
+    border-block: 1px solid var(--ink);
+    background: var(--acido);
+    color: var(--ink);
+  }
+
+  .strip-track {
+    display: flex;
+    width: max-content;
+  }
+
+  .strip-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.4vw, 2.2rem);
+    margin: 0;
+    padding: 0.95rem clamp(0.55rem, 1.2vw, 1.1rem);
+    list-style: none;
+  }
+
+  .strip-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.4vw, 2.2rem);
+    font: 500 0.78rem/1 var(--m);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .strip-list li::after {
+    content: '✦';
+    font-size: 0.7rem;
+    opacity: 0.65;
+  }
+
+  @media (max-width: 520px) {
+    .strip-list,
+    .strip-list li {
+      gap: 1rem;
+    }
+
+    .strip-list {
+      padding-block: 0.8rem;
+    }
+
+    .strip-list li {
+      font-size: 0.7rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .strip-track {
+        animation-name: strip;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+
+      @keyframes strip {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-18%);
+        }
+      }
+    }
+  }
+</style>
