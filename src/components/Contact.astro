@@ -11,6 +11,12 @@ const ui = copy.ui.contact;
 ---
 
 <section class="contact h-section" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="contact-grid" aria-hidden="true"></div>
+  <div class="contact-orbit" aria-hidden="true">
+    <span class="co-ring co-ring--outer"></span>
+    <span class="co-ring co-ring--inner"></span>
+    <span class="co-sweep"></span>
+  </div>
   <div class="h-wrap contact-inner">
     <header class="contact-head reveal">
       <div>
@@ -97,19 +103,73 @@ const ui = copy.ui.contact;
     color: var(--hueso);
   }
 
-  .contact::before {
+  .contact::after {
+    content: '04';
+    position: absolute;
+    right: -0.04em;
+    top: -0.08em;
+    color: rgba(242, 238, 227, 0.06);
+    font-size: clamp(9rem, 27vw, 26rem);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 0.8;
+    pointer-events: none;
+  }
+
+  .contact-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(242, 238, 227, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 238, 227, 0.055) 1px, transparent 1px);
+    background-size: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5.5rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 96%);
+  }
+
+  .contact-orbit {
+    position: absolute;
+    top: 52%;
+    right: clamp(-17rem, -11vw, -5rem);
+    width: clamp(21rem, 38vw, 36rem);
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .co-ring,
+  .co-sweep {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .co-ring--outer {
+    inset: 0;
+    border: 1px dashed rgba(242, 238, 227, 0.3);
+  }
+
+  .co-ring--outer::before {
     content: '';
     position: absolute;
-    right: clamp(-22rem, -16vw, -7rem);
-    bottom: clamp(-22rem, -18vw, -8rem);
-    width: clamp(22rem, 44vw, 44rem);
-    aspect-ratio: 1;
-    border: 1px solid rgba(242, 238, 227, 0.24);
+    top: 50%;
+    left: -5px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    box-shadow:
-      0 0 0 clamp(2rem, 5vw, 5rem) rgba(242, 238, 227, 0.05),
-      0 0 0 clamp(5rem, 11vw, 11rem) rgba(242, 238, 227, 0.035);
-    pointer-events: none;
+    background: var(--violeta-humo);
+  }
+
+  .co-ring--inner {
+    inset: 13%;
+    border: 1px solid rgba(242, 238, 227, 0.18);
+  }
+
+  .co-sweep {
+    inset: 5.5%;
+    background: conic-gradient(from 20deg, transparent 0deg 250deg, rgba(230, 220, 255, 0.85) 310deg, transparent 352deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
   }
 
   .contact-inner {
@@ -133,6 +193,8 @@ const ui = copy.ui.contact;
 
   .contact-lead {
     max-width: 27rem;
+    padding-left: clamp(1rem, 2vw, 1.5rem);
+    border-left: 2px solid rgba(230, 220, 255, 0.55);
     color: rgba(242, 238, 227, 0.88);
     font-size: clamp(1.1rem, 1.8vw, 1.5rem);
     font-weight: 600;
@@ -166,12 +228,12 @@ const ui = copy.ui.contact;
     align-items: center;
     gap: 0.45rem;
     min-height: 44px;
-    padding: 0.5rem 0.95rem;
-    border: 1px solid rgba(242, 238, 227, 0.55);
+    padding: 0.5rem 1.05rem;
+    border: 1px solid var(--hueso);
     border-radius: 999px;
-    background: transparent;
-    color: var(--hueso);
-    font: 700 0.82rem/1 var(--f);
+    background: var(--hueso);
+    color: var(--violeta);
+    font: 750 0.82rem/1 var(--f);
     cursor: pointer;
   }
 
@@ -224,8 +286,8 @@ const ui = copy.ui.contact;
 
   .ct {
     display: grid;
-    gap: 1.5rem 2rem;
-    margin: 2rem 0 0;
+    gap: 1rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -234,9 +296,12 @@ const ui = copy.ui.contact;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid rgba(242, 238, 227, 0.3);
+    gap: 0.3rem;
+    min-width: 0;
+    padding: 1rem 1.15rem 1.05rem;
+    border: 1px solid rgba(242, 238, 227, 0.26);
+    border-radius: 1rem;
+    background: rgba(11, 14, 20, 0.14);
   }
 
   .ct-label {
@@ -306,6 +371,20 @@ const ui = copy.ui.contact;
   @media (prefers-reduced-motion: no-preference) {
     .mail {
       transition: color 0.25s var(--ease);
+    }
+
+    .contact-orbit {
+      animation: contactOrbit 90s linear infinite;
+    }
+  }
+
+  @keyframes contactOrbit {
+    from {
+      rotate: 0deg;
+    }
+
+    to {
+      rotate: 360deg;
     }
   }
 </style>
