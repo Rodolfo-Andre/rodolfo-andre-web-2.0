@@ -79,7 +79,7 @@ export const es = {
     technologies: {
       heading: 'Stack',
       kicker: 'Herramientas',
-      lead: 'Tecnologías que uso a diario para desarrollar aplicaciones completas.',
+      lead: 'Tecnologías con las que he desarrollado aplicaciones completas.',
       alsoUsedHeading: 'También he usado',
       legend: 'Nivel: 1 punto básico · 2 intermedio · 3 avanzado · 4 experto.',
       levelNames: {
@@ -123,6 +123,7 @@ export const es = {
         'Desarrollo de interfaces responsivas y optimización de consultas SQL.',
         'Análisis y resolución de observaciones de SonarQube para mejorar la calidad y mantenibilidad del código.',
         'Automatización de procesos con scripts en Python y desarrollo de una aplicación React con apoyo de herramientas de IA.',
+        'Mantenimiento y nuevas funcionalidades en aplicaciones .NET Framework con jQuery y SQL Server.',
       ],
       stack: ['Angular', '.NET', 'SQL Server', 'SonarQube', 'Python', 'React', 'Microservicios'],
     },
