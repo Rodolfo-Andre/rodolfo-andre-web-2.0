@@ -109,7 +109,7 @@ test('el selector cambia entre español e inglés en rutas localizadas', async (
   );
   await expect(page.locator('.rail-hint--scroll')).toContainText('Sigue bajando para recorrer el portafolio');
   await expect(page.locator('.tech-lead')).toHaveText(
-    'Tecnologías que uso a diario para desarrollar aplicaciones completas.',
+    'Tecnologías con las que he desarrollado aplicaciones completas.',
   );
   await expect(page.locator('.contact-lead')).toHaveText(
     'Abierto a oportunidades laborales y proyectos desafiantes. Escríbeme.',
@@ -117,6 +117,8 @@ test('el selector cambia entre español e inglés en rutas localizadas', async (
   await expect(page.locator('.foot-note')).toHaveText('Diseñado y construido con Astro');
   await expect(page.locator('.hero .acc a').first()).toHaveText('Ver experiencia');
   await expect(page.locator('.hero .acc a').nth(1)).toHaveText('Descargar CV');
+  await expect(page.locator('.hero .acc a[download]')).toHaveAttribute('href', '/CV.pdf');
+  await expect(page.locator('.ct a[download]')).toHaveAttribute('href', '/CV.pdf');
   await expect(page.locator('header nav a')).toHaveText(['Experiencia', 'Proyectos', 'Stack', 'Contacto']);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/esp\/$/);
   await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
@@ -149,6 +151,8 @@ test('el selector cambia entre español e inglés en rutas localizadas', async (
   await expect(page.locator('.hero-kicker')).toContainText('Full stack developer · Lima, Peru');
   await expect(page.locator('.hero .acc a').first()).toHaveText('View experience');
   await expect(page.locator('.hero .acc a').nth(1)).toHaveText('Download CV');
+  await expect(page.locator('.hero .acc a[download]')).toHaveAttribute('href', '/CV_EN.pdf');
+  await expect(page.locator('.ct a[download]')).toHaveAttribute('href', '/CV_EN.pdf');
   await expect(page.locator('header nav a')).toHaveText(['Experience', 'Projects', 'Stack', 'Contact']);
   await expect(page.locator('#experiencia h2')).toHaveText('Experience');
   await expect(page.locator('#proyectos h2')).toHaveText('Projects');
@@ -173,7 +177,7 @@ test('el selector cambia entre español e inglés en rutas localizadas', async (
   );
   await expect(page.locator('.rail-hint--scroll')).toContainText('Keep scrolling to browse the portfolio');
   await expect(page.locator('.tech-lead')).toHaveText(
-    'Technologies I use daily to build complete applications.',
+    'Technologies I have used to build complete applications.',
   );
   await expect(page.locator('.contact-lead')).toHaveText(
     'Open to job opportunities and challenging projects. Write to me.',
@@ -302,7 +306,7 @@ test('la versión en inglés conserva los datos profesionales y las secciones', 
   await expect(page.locator('.ley')).toContainText('Level: 1 dot basic');
   await expect(page.locator('.mail')).toHaveAttribute('href', 'mailto:racaballerov@outlook.com');
   await expect(page.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+51924022741');
-  await expect(page.locator('.hero .acc a[download]')).toHaveAttribute('href', '/CV.pdf');
+  await expect(page.locator('.hero .acc a[download]')).toHaveAttribute('href', '/CV_EN.pdf');
   await expect(page.locator('.copy')).toHaveText('Copy email');
   await expect(page.locator('.project-item a')).toHaveCount(9);
   for (const link of await page.locator('.project-item a').all()) {

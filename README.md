@@ -71,7 +71,7 @@ src/
 ├── scripts/reveal.ts     único script de cliente
 ├── styles/global.css     reset, tipografía base y utilidades
 └── styles/home.css       tokens y escenas de portada y 404 «Sistema en marcha»
-public/                   CV.pdf, og.png, favicon.svg, _redirects
+public/                   CV.pdf, CV_EN.pdf, og.png, favicon.svg, _redirects
 vercel.json               redirección permanente de / a /esp/
 scripts/generate-og.mjs   captura el hero compilado para la imagen social
 tests/visual.spec.ts      pruebas visuales, de idiomas, SEO y movimiento
@@ -84,7 +84,7 @@ eslint.config.mjs         configuración de ESLint
 - `/eng/` es la versión en inglés (`lang="en"`, `og:locale="en_US"`).
 - `/` redirige permanentemente a `/esp/`. En Vercel lo resuelve `vercel.json` (308); en Netlify y Cloudflare Pages, `public/_redirects` (301). En un hosting sin configuración de redirecciones, `dist/index.html` aplica una redirección por meta refresh con `canonical` y `noindex`.
 - El selector del encabezado usa `<details>`/`<summary>` (sin JavaScript), con banderas SVG en línea y nombres localizados: «Español / Inglés» en español y «Spanish / English» en inglés.
-- Ambas páginas comparten la misma plantilla, la misma imagen Open Graph y el mismo `CV.pdf`. El texto editorial vive en `src/data/locales/es.ts`; su traducción, en `en.ts`. Fechas, empresas, proyectos, stack, niveles, enlaces y datos de contacto se definen una sola vez en `src/data/site.ts`.
+- Ambas páginas comparten la misma plantilla y la misma imagen Open Graph; cada idioma descarga su CV (`/CV.pdf` en español y `/CV_EN.pdf` en inglés). El texto editorial vive en `src/data/locales/es.ts`; su traducción, en `en.ts`. Fechas, empresas, proyectos, stack, niveles, enlaces y datos de contacto se definen una sola vez en `src/data/site.ts`.
 - La **404** es un único `404.html` con ambos idiomas y el mismo lenguaje visual «Sistema en marcha»: muestra inglés si la ruta empieza por `/eng/` y español en el resto (también sin JavaScript). El idioma elegido actualiza `lang`, título, descripción, encabezado, contenido, enlace de vuelta y salto al contenido.
 - Canonical, `hreflang` (`es`, `en` y `x-default` → `/esp/`), `og:locale` y el sitemap con enlaces alternos se generan en el build.
 

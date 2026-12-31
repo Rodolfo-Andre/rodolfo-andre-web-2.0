@@ -258,7 +258,11 @@ const baseProfile = {
   phoneDisplay: '924 022 741',
   github: 'https://github.com/Rodolfo-Andre',
   linkedin: 'https://www.linkedin.com/in/rodolfo-andre-caballero-vilela-82780a238/',
-  cv: '/CV.pdf',
+};
+
+const cvByLocale: Record<Locale, string> = {
+  es: '/CV.pdf',
+  en: '/CV_EN.pdf',
 };
 
 const experienceFacts: { id: ExperienceId; company: string }[] = [
@@ -404,7 +408,7 @@ function buildSite(locale: Locale): Site {
     info,
     path: info.path,
     copy,
-    profile: { ...baseProfile, ...copy.profile },
+    profile: { ...baseProfile, ...copy.profile, cv: cvByLocale[locale] },
     experience: experienceFacts.map((fact) => ({ ...fact, ...copy.experience[fact.id] })),
     education: educationFacts.map((fact) => ({ ...fact, ...copy.education[fact.id] })),
     projects: projectFacts.map((fact) => ({
